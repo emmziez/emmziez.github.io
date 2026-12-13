@@ -1,5 +1,5 @@
 ---
-import { translate, profile, type Lang } from '../data/profile'
+import { translate, profile, gmailLink, type Lang } from '../data/profile'
 import { projects, slide, work } from '../data/projects'
 
 interface Props { lang: Lang }
@@ -67,7 +67,7 @@ const page = {
     ))}
   </div>
   <div class="byline">
-    <a href={'mailto:' + profile.contact}>{profile.contact}</a>
+    <a {...gmailLink(lang)}>{profile.contact}</a>
     <a href={profile.suite}>{t('Visitar Cockpit Suite', 'Visit Cockpit Suite')}</a>
     <span>02 / 02</span>
   </div>

@@ -32,6 +32,13 @@ export const profile = {
     ),
   ],
 }
+export const gmailLink = (lang: Lang) => ({
+  href: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(profile.contact),
+  target: '_blank',
+  rel: 'noopener noreferrer',
+  title: translate(lang)('Redactar en Gmail (nueva pestaña)', 'Compose in Gmail (new tab)'),
+})
+
 export const experience = [
   {
     org: 'Signal Interactive',

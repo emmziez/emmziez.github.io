@@ -1,5 +1,5 @@
 ---
-import { home, translate, profile, type Lang } from '../data/profile'
+import { home, translate, profile, gmailLink, type Lang } from '../data/profile'
 import Icon from './Icon.astro'
 import Emi from './Emi.astro'
 import '../styles/global.css'
@@ -52,7 +52,7 @@ const schema={'@context':'https://schema.org','@type':'Person', name:profile.nam
       <a href={en} lang="en" hreflang="en" aria-label="EN · English" aria-current={lang==='en'?'page':undefined}>EN</a>
     </div>
     <button class="motion round" data-pause={t('Pausar animaciones','Pause animations')} data-play={t('Reanudar animaciones','Resume animations')} aria-label={t('Pausar animaciones','Pause animations')}><Icon name="pause" size={17}/><Icon name="play" size={16}/></button>
-    <a class="contact-link" href={base+'#contacto'}>{t('Contacto','Contact')}<Icon name="up" size={16}/></a>
+    <a class="contact-link" {...gmailLink(lang)}>{t('Contacto','Contact')}<Icon name="up" size={16}/></a>
     <button class="menu-toggle round" aria-controls="menu" aria-expanded="false" aria-label={t('Menú','Menu')}><Icon name="menu"/><Icon name="close"/></button>
   </div>
 </header>
@@ -61,7 +61,7 @@ const schema={'@context':'https://schema.org','@type':'Person', name:profile.nam
 <footer>
   <div class="wrap foot"><a href={base+'#inicio'}>© 2026 Emelie Rowland</a>
     <div><a href={profile.linkedin}>LinkedIn <Icon name="up" size={14}/></a><a href={profile.github}>GitHub <Icon name="up" size={14}/></a>
-    <a href={'mailto:'+profile.contact}>{t('Correo','Email')} <Icon name="up" size={14}/></a></div>
+    <a {...gmailLink(lang)}>{t('Correo','Email')} <Icon name="up" size={14}/></a></div>
   </div>
 </footer>
 <dialog id="viewer" aria-labelledby="caption">

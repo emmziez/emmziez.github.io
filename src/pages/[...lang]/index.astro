@@ -9,7 +9,7 @@ import ProductShowcase from '../../components/ProductShowcase.astro'
 import Icon from '../../components/Icon.astro'
 import { campaigns } from '../../data/archive'
 import { paths } from '../../data/routes'
-import { home,translate,profile,tools,type Lang } from '../../data/profile'
+import { home,translate,profile,gmailLink,tools,type Lang } from '../../data/profile'
 import '../../styles/home.css'
 export const getStaticPaths=paths
 interface Props {lang:Lang}
@@ -63,7 +63,7 @@ const copy=t('Copiar correo','Copy email')
       <span class="tag"><Icon name="spark" size={17}/> {profile.status[lang]}</span>
       <h2>{t('¿Tienes un','Have a project')} <em>{t('proyecto?','in mind?')}</em></h2>
       <div class="actions">
-        <a class="btn primary" href={'mailto:'+profile.contact}><Icon name="mail"/><span id="email">{profile.contact}</span></a>
+        <a class="btn primary" {...gmailLink(lang)}><Icon name="mail"/><span id="email">{profile.contact}</span></a>
         <button class="btn secondary" data-copy={profile.contact} data-label={copy} data-copied={t('Correo copiado','Email copied')} data-fallback={t('Seleccionado, usa Ctrl/Cmd+C','Selected, press Ctrl/Cmd+C')}><Icon name="copy"/><Icon name="check"/><span aria-live="polite">{copy}</span></button>
       </div>
     </div>

@@ -2,7 +2,7 @@
 import PortfolioPrint from '../../../components/PortfolioPrint.astro'
 import Layout from '../../../components/Layout.astro'
 import Icon from '../../../components/Icon.astro'
-import { experience, education, pdf, dossier, profile, tools, translate, type Lang } from '../../../data/profile'
+import { experience, education, pdf, dossier, profile, gmailLink, tools, translate, type Lang } from '../../../data/profile'
 import { resume } from '../../../data/resume'
 import { paths } from '../../../data/routes'
 
@@ -38,7 +38,7 @@ const summary = resume.summary[lang]
         </div>
         <address>
           <span>{profile.location[lang]}</span>
-          <a href={'mailto:'+profile.contact}>{profile.contact}</a>
+          <a {...gmailLink(lang)}>{profile.contact}</a>
           <div><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></div>
         </address>
       </div>

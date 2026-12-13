@@ -5,7 +5,7 @@
   <a href="https://emelie-portfolio.emelie-fve03.workers.dev/en/">English</a> &nbsp; · &nbsp;
   <a href="https://emelie-portfolio.emelie-fve03.workers.dev/cv/">CV</a> &nbsp; · &nbsp;
   <a href="https://github.com/emmziez">Mi perfil</a> &nbsp; · &nbsp;
-  <a href="mailto:emelie.fve03@gmail.com">Contacto</a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emelie.fve03%40gmail.com" title="Redactar en Gmail">Contacto</a>
 </p>
 
 ## Del boceto a la pantalla

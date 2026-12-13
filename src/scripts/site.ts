@@ -40,7 +40,7 @@ document.addEventListener('keydown', (e) => {
 })
 const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-spy]'))
 if (sections.length) {
-  const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-section],.contact-link')
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-section]')
   let current = ''
   const spy = () => {
     const id = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).pop()?.id || 'inicio'
@@ -48,7 +48,7 @@ if (sections.length) {
     if (active === current) return
     current = active
     navLinks.forEach((a) => {
-      if ((a.dataset.section || 'contacto') === active) a.setAttribute('aria-current', 'location')
+      if (a.dataset.section === active) a.setAttribute('aria-current', 'location')
       else a.removeAttribute('aria-current')
     })
   }

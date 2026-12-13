@@ -149,13 +149,33 @@ try {
   const download = page.waitForEvent('download')
   await page.click('.intro [download]')
   assert.equal((await download).suggestedFilename(), 'Emelie-Rowland-ES.pdf')
-  await page.click('[data-copy]')
-  assert.equal(await page.evaluate(() => window.copied), await page.textContent('#email'))
+  // Exercise real clicks without contacting Gmail or creating a draft.
+  await context.route('https://mail.google.com/**', route => route.fulfill({ contentType: 'text/html', body: '' }))
+  const checkGmail = async (selector) => {
+    const [tab] = await Promise.all([page.waitForEvent('popup'), page.click(selector)])
+    const url = new URL(tab.url())
+    await tab.close()
+    assert.equal(url.origin + url.pathname, 'https://mail.google.com/mail/')
+    assert.equal(url.searchParams.get('view'), 'cm')
+    assert.equal(url.searchParams.get('to'), 'emelie.fve03@gmail.com')
+  }
+  for (const [path, resize] of [['/', mobile], ['/en/', desktop]]) {
+    await resize()
+    await page.goto(path)
+    await checkGmail('.contact-link')
+    await page.click('.availability')
+    await page.waitForURL('**/#contacto')
+    await checkGmail('#contacto a.primary')
+    await checkGmail('footer .foot a:last-child')
+    await page.click('[data-copy]')
+    assert.equal(await page.evaluate(() => window.copied), await page.textContent('#email'))
+  }
   for (const [route, lang] of [
     ['/cv/', 'ES'],
     ['/en/cv/', 'EN'],
   ]) {
     await page.goto(route)
+    await checkGmail('.resume address > a')
     const downloadWork = page.waitForEvent('download')
     await page.click('.resume a[download][href*="Portfolio"]')
     assert.equal((await downloadWork).suggestedFilename(), 'Emelie-Rowland-Portfolio-' + lang + '.pdf')

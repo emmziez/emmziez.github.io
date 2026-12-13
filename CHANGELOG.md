@@ -1,5 +1,12 @@
 # What's New
 
+## 1.6.3 · 2026-12-13
+
+* Contacto y los enlaces de correo del portafolio y del CV abren Gmail con mi dirección en el campo Para. También puedes copiarla desde la portada.
+* El enlace de contacto del README abre el mismo formulario de Gmail.
+
+[Ver el portafolio](https://emelie-portfolio.emelie-fve03.workers.dev/) · [English](https://emelie-portfolio.emelie-fve03.workers.dev/en/)
+
 ## 1.6.2 · 2026-12-13
 
 * El archivo visual reúne 68 piezas de 24 clientes. La portada, la biografía y las respuestas de Emi reflejan la selección actual en ambos idiomas.
