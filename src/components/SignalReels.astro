@@ -60,7 +60,7 @@ const reels = [
       </video>
       <div class="related">
         {campaigns.find(c=>c.id===id)!.items.map((item,i)=>
-          <Photo {lang} src={'/work/'+item.path} group={'reel-'+id} alt={item.name[lang]} index={i+1} zoom={false}/>)}
+          <Photo {lang} src={'/work/'+item.path} group={'reel-'+id} sizes="(max-width: 590px) 30vw, (max-width: 930px) 14vw, 120px" alt={item.name[lang]} index={i+1} zoom={false}/>)}
       </div>
       <figcaption>
         <div class="credits">

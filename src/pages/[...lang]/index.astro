@@ -7,6 +7,7 @@ import SignalReels from '../../components/SignalReels.astro'
 import Identities from '../../components/Identities.astro'
 import ProductShowcase from '../../components/ProductShowcase.astro'
 import Icon from '../../components/Icon.astro'
+import { responsive } from '../../data/previews'
 import { campaigns } from '../../data/archive'
 import { paths } from '../../data/routes'
 import { home,translate,profile,gmailLink,tools,type Lang } from '../../data/profile'
@@ -17,7 +18,10 @@ const {lang}=Astro.props
 const t=translate(lang), base=home(lang)
 const copy=t('Copiar correo','Copy email')
 ---
-<Layout lang={lang} title={profile.title[lang]}>
+<Layout lang={lang} title={profile.title[lang]+t(' en California',' in California')} description={t(
+  'Portafolio de Emelie Rowland, diseñadora gráfica e ilustradora en California. Identidad de marca, campañas para redes, menús y diseño de interfaces.',
+  'Explore the portfolio of Emelie Rowland, a California graphic designer and illustrator working on brand identities, social campaigns, menus and app interfaces.',
+)}>
   <Studio lang={lang}/>
   <section class="wrap portfolio" id="proyectos" data-spy>
     <SocialShowcase lang={lang}/>
@@ -33,12 +37,12 @@ const copy=t('Copiar correo','Copy email')
       <a class="btn secondary" href={base+'archivo/'}>{t('Explorar archivo','Explore archive')} <Icon name="arrow" size={18}/></a>
     </div>
     <a class="collage" href={base+'archivo/'} aria-label={t('Abrir archivo visual','Open visual archive')}>
-      {campaigns.find(group=>group.id==='yokai')!.items.map(item=><img src={'/work/'+item.path} loading="lazy" alt=""/>)}
+      {campaigns.find(group=>group.id==='yokai')!.items.map(item=><img src={'/work/'+item.path} {...responsive('/work/'+item.path, '(max-width: 760px) 35vw, 210px')} loading="lazy" alt=""/>)}
     </a>
   </section>
   <section class="wrap story" id="sobre-mi" data-spy>
     <div class="portrait reveal">
-      <div><img src="/art/emelie.webp" alt={t('Retrato de Emelie Rowland','Portrait of Emelie Rowland')} width="1263" height="1245" loading="lazy"/></div>
+      <div><img src="/art/emelie.webp" alt={t('Retrato de Emelie Rowland','Portrait of Emelie Rowland')} {...responsive('/art/emelie.webp','(max-width: 760px) 80vw, 480px')} loading="lazy"/></div>
       <Icon name="spark" size={56}/>
     </div>
     <div>

@@ -9,6 +9,7 @@ export const chapters = [
 export const projects = [
   {
     slug: 'cockpit',
+    focus: l('Interfaz para asistentes de IA', 'UI design for AI assistants'),
     name: 'Cockpit',
     color: '#ffb6d4',
     logo: 'LogoCockpit',
@@ -44,6 +45,7 @@ export const projects = [
   },
   {
     slug: 'cluster',
+    focus: l('Diseño UX para gestión de proyectos', 'Project management UX design'),
     name: 'Cluster',
     color: '#8ee6d2',
     logo: 'LogoCluster',
@@ -79,6 +81,7 @@ export const projects = [
   },
   {
     slug: 'kepler',
+    focus: l('Diseño de interfaz de inventario', 'Inventory management UI design'),
     name: 'Kepler',
     color: '#a5c8ff',
     logo: 'kepler',
@@ -114,6 +117,7 @@ export const projects = [
   },
   {
     slug: 'tess',
+    focus: l('UX móvil para restaurantes', 'Mobile UX for restaurant ordering'),
     name: 'Tess',
     color: '#ffae88',
     logo: 'tess',
@@ -149,6 +153,7 @@ export const projects = [
   },
   {
     slug: 'obliterate',
+    focus: l('Visualización del espacio en disco', 'Disk usage visualization'),
     name: 'Obliterate',
     color: '#ceb5ff',
     logo: null,

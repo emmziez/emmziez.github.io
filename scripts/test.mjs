@@ -190,6 +190,9 @@ try {
     galleries: Array.from(card.querySelectorAll('a.photo'), a => a.dataset.group),
   })))
   assert.equal(new Set(groups.map(g => g.client)).size, groups.length)
+  const labels = await visible.locator('.photo img').evaluateAll(images => images.map(img => img.alt))
+  assert(labels.every(label => label.trim().length > 0))
+  assert.equal(new Set(labels).size, 68)
   const graphics = groups.flatMap(g => g.paths)
   assert.equal(graphics.length, 68)
   assert.equal(new Set(graphics).size, graphics.length)
@@ -230,7 +233,7 @@ try {
   await guide.locator('button').click()
   for (let i = 0; i < 6; i++) {
     assert.match(await page.getAttribute('#enlarged img','src'), /signal\/aset-/)
-    assert.match(await page.textContent('#caption'), /ASET Partners - Identidad de marca/)
+    assert.match(await page.textContent('#caption'), /ASET Partners · /)
     await page.keyboard.press('ArrowRight')
   }
   await page.keyboard.press('Escape')

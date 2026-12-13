@@ -1,5 +1,6 @@
 ---
 import type { ClientGroup } from '../data/archive'
+import { responsive } from '../data/previews'
 import { roles } from '../data/archive'
 import { translate, type Lang } from '../data/profile'
 import Icon from './Icon.astro'
@@ -8,15 +9,15 @@ interface Props { lang: Lang; group: ClientGroup; eager?: boolean }
 const { lang, group, eager = false } = Astro.props
 const { id, items, color, brand, title, role } = group
 const t = translate(lang)
-const name = items[0].name[lang]
+const name = brand + ' - ' + title[lang]
 ---
 <article class="bundle" data-client={id} data-category={group.categories.join(' ')}
   aria-label={name} style={'--hue:' + color}>
   <div class="spread" data-size={items.length}>
     {items.map((item, i) => (
       <a class="photo" data-group={id} href={'/work/' + item.path}
-        aria-label={t('Ampliar ', 'Enlarge ') + name + ' · ' + (i + 1) + ' / ' + items.length}>
-        <img src={'/work/' + item.path} alt={name} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        aria-label={t('Ampliar ', 'Enlarge ') + item.name[lang] + ' · ' + (i + 1) + ' / ' + items.length}>
+        <img src={'/work/' + item.path} {...responsive('/work/' + item.path, '(max-width: 760px) 31vw, (max-width: 1280px) 15vw, 190px')} alt={item.name[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       </a>
     ))}
   </div>

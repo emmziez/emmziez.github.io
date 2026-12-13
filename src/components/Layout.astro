@@ -6,8 +6,10 @@ import '../styles/global.css'
 import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
 import dm from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
 import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url'
-interface Props {lang:Lang; title:string; description?:string; section?:string}
-const {lang,title,description=profile.tagline[lang],section='inicio'}=Astro.props
+import { searchData, type Section } from '../data/search'
+import { work, type Project } from '../data/projects'
+interface Props {lang:Lang; title:string; description:string; section?:Section; project?:Project}
+const {lang,title,description,section='inicio',project}=Astro.props
 const t=translate(lang), base=home(lang)
 const path=Astro.url.pathname.substring(base.length)
 const es='/'+path, en='/en/'+path
@@ -17,7 +19,9 @@ const links=[
   ['inicio',t('Inicio','Home'),base+'#inicio'],
   ['proyectos',t('Proyectos','Projects'),base+'#proyectos'], ['archivo',t('Archivo','Archive'),base+'archivo/'], ['sobre-mi',t('Sobre mí','About'),base+'#sobre-mi'], ['cv','CV',base+'cv/']
 ]
-const schema={'@context':'https://schema.org','@type':'Person', name:profile.name, url:url(base), image:url('/art/emelie.webp'),sameAs:[profile.linkedin,profile.github], knowsLanguage:['es','en'], jobTitle:profile.title[lang],description:profile.tagline[lang]}
+const schema=searchData(lang,section,Astro.url.pathname,fullTitle,description,project)
+const cover=url(project ? work(lang,project.shots[0].file+'.webp') : t('/art/share.jpg','/art/share-en.jpg'))
+const coverAlt=project ? project.name+' · '+project.shots[0].label[lang] : profile.name+' · '+profile.title[lang]
 ---
 <!doctype html>
 <html lang={lang}>
@@ -25,16 +29,20 @@ const schema={'@context':'https://schema.org','@type':'Person', name:profile.nam
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>{fullTitle}</title>
   <meta name="description" content={description}/><meta name="author" content={profile.name}/>
+  <meta name="robots" content="max-image-preview:large"/>
   <meta name="theme-color" content="#100e1c"/><link rel="icon" href="/art/emelie.svg"/>
   <link rel="canonical" href={url(Astro.url.pathname)}/>
   <link rel="alternate" hreflang="es" href={url(es)}/><link rel="alternate" hreflang="en" href={url(en)}/>
   <link rel="alternate" hreflang="x-default" href={url(es)}/>
   <meta property="og:type" content="website"/><meta property="og:site_name" content={profile.name}/>
   <meta property="og:title" content={fullTitle}/><meta property="og:description" content={description}/>
-  <meta property="og:url" content={url(Astro.url.pathname)}/><meta property="og:image" content={url('/art/share.jpg')}/>
+  <meta property="og:url" content={url(Astro.url.pathname)}/><meta property="og:image" content={cover}/>
+  <meta property="og:image:alt" content={coverAlt}/>
+  <meta property="og:locale:alternate" content={t('en_US','es_US')}/>
+  <meta name="twitter:image" content={cover}/><meta name="twitter:image:alt" content={coverAlt}/>
   <meta property="og:locale" content={t('es_US','en_US')}/><meta name="twitter:card" content="summary_large_image"/>
   {[manrope,dm,fraunces].map(href=><link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous"/>)}
-  <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/>
   <script is:inline>
     try { document.documentElement.dataset.motion = localStorage.getItem('er-motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off':'on') } catch {}
   </script>

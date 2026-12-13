@@ -4,13 +4,14 @@ import { translate, type Lang } from '../data/profile'
 interface Props { lang: Lang }
 const { lang } = Astro.props
 const t = translate(lang)
+import { responsive } from '../data/previews'
 import NightSky from './NightSky.astro'
 import BotanicalFrame from './BotanicalFrame.astro'
 ---
 <div class="garden">
   <NightSky/>
   <a class="headshot photo" href="/art/emelie.webp" data-group="portrait" aria-label={t('Ampliar retrato de Emelie','Enlarge Emelie’s portrait')}>
-    <img src="/art/emelie.webp" alt={t('Emelie Rowland en primer plano','Close-up of Emelie Rowland')} width="1263" height="1245" fetchpriority="high"/>
+    <img src="/art/emelie.webp" alt={t('Emelie Rowland en primer plano','Close-up of Emelie Rowland')} {...responsive('/art/emelie.webp', '(max-width: 760px) min(80vw, 320px), (max-width: 1350px) 43vw, 590px')} fetchpriority="high"/>
   </a>
   <BotanicalFrame/>
   <button type="button" class="kitten" aria-label={t('Acariciar al gato','Pet the cat')}>

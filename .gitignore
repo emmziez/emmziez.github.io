@@ -1,5 +1,6 @@
 node_modules/
 .astro/
+.cockpit/
 dist/
 .DS_Store
 .env*

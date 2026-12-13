@@ -1,5 +1,11 @@
 # What's New
 
+## 1.7.0 · 2026-12-13
+
+* Las 16 páginas en español e inglés tienen títulos, descripciones y datos estructurados específicos para el perfil, el archivo, el CV y cada proyecto.
+* Cada una de las 68 piezas del archivo tiene su propia descripción en ambos idiomas. El mapa del sitio incluye las imágenes de los proyectos y del archivo.
+* El retrato y las miniaturas se adaptan al tamaño de pantalla. Las galerías conservan los originales al ampliar cada pieza.
+
 ## 1.6.5 · 2026-12-13
 
 * El portafolio incluye el archivo de verificación de Google Search Console en la raíz del sitio.

@@ -42,7 +42,7 @@ for (const file of files) {
   const nodes = Array.from(elements(parse(read(file))), (node) => ({
     tag: node.tagName,
     attrs: Object.fromEntries(node.attrs.map((a) => [a.name, a.value])),
-    css: node.tagName === 'style' ? node.childNodes[0]?.value : undefined,
+    content: ['title', 'script', 'style'].includes(node.tagName) ? node.childNodes[0]?.value : undefined,
   }))
   const ids = new Set(nodes.map((n) => n.attrs.id).filter(Boolean))
   const lang = nodes.find((n) => n.tag === 'html').attrs.lang?.split('-')[0]
@@ -81,12 +81,33 @@ for (const url of locations) {
   if (!url.startsWith(origin + '/') || !check('/sitemap.xml', url))
     fail('/sitemap.xml', 'invalid page ' + url)
 }
+if (locations.length !== new Set(locations).size) fail('/sitemap.xml', 'duplicate page URL')
+const images = new Set()
+for (const [, url, block] of sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
+  if (!url.startsWith(origin + '/')) continue
+  const page = pages.get(new URL(url).pathname)
+  const sources = new Set(page?.nodes.filter(n => n.tag === 'img' && n.attrs.src)
+    .map(n => new URL(n.attrs.src, url).href))
+  for (const [, src] of block.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
+    if (!sources.has(src)) fail(url, 'sitemap image absent from page ' + src)
+    images.add(src)
+  }
+}
+if (!images.size) fail('/sitemap.xml', 'no images')
+for (const image of images) {
+  if (!image.startsWith(origin + '/') || !/\.(webp|png|svg|jpe?g)$/i.test(image))
+    fail('/sitemap.xml', 'invalid image ' + image)
+  else check('/sitemap.xml', image)
+}
 for (const file of files) if (file.endsWith('.css')) checkCSS(file, read(file))
+
+const titles = new Set()
+const descriptions = new Set()
 
 for (const [path, page] of pages) {
   const canonical = []
   const alternate = new Map()
-  for (const { tag, attrs: a, css } of page.nodes) {
+  for (const { tag, attrs: a, content } of page.nodes) {
     for (const key of ['href', 'src', 'poster', 'action']) if (key in a) check(path, a[key])
     if (tag === 'img' && !a.src && !a.srcset) fail(path, 'image without source')
     if (a.srcset && !a.srcset.includes('data:')) {
@@ -96,16 +117,30 @@ for (const [path, page] of pages) {
     if (tag === 'link' && a.rel === 'canonical') canonical.push(a.href)
     if (tag === 'link' && a.rel === 'alternate') alternate.set(a.hreflang, a.href)
     checkCSS(path, a.style)
-    checkCSS(path, css)
+    if (tag === 'style') checkCSS(path, content)
   }
   if (path === '/404.html') continue
   const expected = new URL(path, origin).href
+  const title = page.nodes.filter(n => n.tag === 'title')
+  const description = page.nodes.filter(n => n.tag === 'meta' && n.attrs.name === 'description')
+  const name = title[0]?.content?.trim()
+  const summary = description[0]?.attrs.content?.trim()
+  if (title.length !== 1 || !name || titles.has(name)) fail(path, 'missing or duplicate title')
+  if (description.length !== 1 || !summary || descriptions.has(summary)) fail(path, 'missing or duplicate description')
+  titles.add(name)
+  descriptions.add(summary)
+  const schema = page.nodes.find(n => n.attrs.type === 'application/ld+json')
+  const entry = JSON.parse(schema?.content ?? '{}')['@graph']?.find(item => item['@id'] === expected + '#page')
+  if (entry?.url !== expected || entry.inLanguage !== page.lang || entry.name !== name || entry.description !== summary)
+    fail(path, 'structured data does not match the page')
+  if (alternate.get('x-default') !== alternate.get('es')) fail(path, 'invalid x-default')
   if (!locations.includes(expected)) fail(path, 'missing in sitemap')
   if (canonical.length !== 1 || canonical[0] !== expected) fail(path, 'expected canonical ' + expected)
   for (const lang of ['es', 'en']) {
     const href = alternate.get(lang)
     const target = href?.startsWith(origin + '/') && check(path, href)
-    if (target?.lang !== lang || (page.lang === lang && target !== page))
+    const localizedPath = (lang === 'en' ? '/en' : '') + path.replace(/^\/en\//, '/')
+    if (target?.lang !== lang || href !== origin + localizedPath)
       fail(path, 'invalid hreflang ' + lang)
   }
 }

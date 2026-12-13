@@ -16,7 +16,7 @@ const metadata=[[t('Cliente','Client'),'Cockpit Suite'],[t('Mi rol','My role'),p
 const description=p.summary[lang]
 const story=campaign[p.slug as keyof typeof campaign][lang]
 ---
-<Layout lang={lang} section="proyectos" title={p.name+' · '+p.category[lang]} description={description}>
+<Layout lang={lang} section="proyectos" project={p} title={p.name+' · '+p.focus[lang]} description={description}>
   <article class="case wrap" style={'--app:'+p.color}>
     <a class="inline-link" href={home(lang)+'#proyectos'}><Icon name="left" size={16}/> {t('Todos los proyectos','All projects')}</a>
     <div class="case-head">

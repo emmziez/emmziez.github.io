@@ -9,8 +9,12 @@ export const getStaticPaths=paths
 interface Props {lang:Lang}
 const {lang}=Astro.props
 const t=translate(lang)
-const title=t('Archivo por cliente','Client archive')
-const description=t('Campañas, identidades de marca y menús por cliente.','Social and email campaigns, brand identities and menus by client.')
+const title=t('Portafolio de diseño gráfico por cliente','Graphic design portfolio by client')
+const total=groups.reduce((sum,group)=>sum+group.items.length,0)
+const description=t(
+  `Explora ${total} diseños de Emelie Rowland para ${groups.length} clientes. Filtra por identidad de marca, campañas para redes, email marketing y menús de restaurantes.`,
+  `Browse ${total} designs by Emelie Rowland for ${groups.length} clients. Filter by brand identity, social media campaigns, email marketing or restaurant menus.`,
+)
 ---
 <Layout lang={lang} title={title} section="archivo" description={description}>
   <div class="wrap collection">

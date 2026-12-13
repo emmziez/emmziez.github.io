@@ -41,15 +41,23 @@ try {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.locator('#inicio').screenshot({ path: 'design/mobile.png' })
   await page.setViewportSize({ width: 1200, height: 630 })
-  await page.addStyleTag({ content: `
+  const shareStyle = `
     .bar,.workbench,.actions,.social,.tagline,#emi-open {display:none}
     .studio {padding:0; height:630px;}
     .composition {padding:0}
     .garden {width:104%;margin:0}
     #name {font-size:102px}
     .specialty {font-size:25px}
-  ` })
-  await page.screenshot({ path: 'public/art/share.jpg', quality: 94 })
+  `
+  for (const [route, file] of [['/', 'share.jpg'], ['/en/', 'share-en.jpg']]) {
+    await page.goto(new URL(route, base).href)
+    await page.addStyleTag({ content: shareStyle })
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await document.querySelector('.headshot img').decode()
+    })
+    await page.screenshot({ path: 'public/art/' + file, quality: 94 })
+  }
 } finally {
   await browser.close()
 }

@@ -1,4 +1,5 @@
 import { l } from './profile'
+import { descriptions } from './descriptions'
 
 export const categories = {
   signal: l('Redes', 'Social media'),
@@ -26,8 +27,13 @@ type Group = {
 
 function bundle(id: string, brand: string, title: Label, categories: Category[], color: string,
   paths: [string, string, ...string[]], role?: Role): Group {
-  const name = l(brand + ' - ' + title.es, brand + ' - ' + title.en)
-  return { id, brand, title, categories, color, role, items: paths.map(path => ({ path, name })) }
+  const labels = descriptions[id]
+  if (labels?.length !== paths.length) throw new Error('Check image descriptions for ' + id)
+  const items = paths.map((path, i) => ({
+    path,
+    name: l(brand + ' · ' + labels[i].es, brand + ' · ' + labels[i].en),
+  }))
+  return { id, brand, title, categories, color, role, items }
 }
 
 function social(id: string, brand: string, title: Label, color: string, role: Role = 'campaign',

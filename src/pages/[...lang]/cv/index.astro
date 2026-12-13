@@ -14,7 +14,10 @@ const [firstName, ...familyNames] = profile.name.split(' ')
 const summary = resume.summary[lang]
 ---
 
-<Layout lang={lang} section="cv" title={t('Currículum','Résumé')} description={summary}>
+<Layout lang={lang} section="cv" title={t('CV de diseñadora gráfica e ilustradora','Graphic designer and illustrator résumé')} description={t(
+  'Experiencia de Emelie Rowland en diseño gráfico, dirección de arte e interfaces en Panamá y Estados Unidos. Descarga el CV con o sin muestras de trabajo.',
+  'Emelie Rowland’s experience in graphic design, art direction and UI design in Panama and the United States. Download her résumé with or without work samples.',
+)}>
   <div class="resume">
     <div class="actions">
       <button type="button" id="print-cv" class="btn secondary">
