@@ -1,5 +1,10 @@
 # What's New
 
+## 1.6.5 · 2026-12-13
+
+* El portafolio incluye el archivo de verificación de Google Search Console en la raíz del sitio.
+* La compilación comprueba que su nombre y contenido se conserven intactos y lo excluye del recuento de páginas.
+
 ## 1.6.4 · 2026-12-13
 
 * [emmziez.github.io](https://emmziez.github.io/) es la dirección principal de mi portafolio en español e [inglés](https://emmziez.github.io/en/).

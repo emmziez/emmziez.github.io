@@ -21,6 +21,10 @@ function* elements(node) {
   for (const child of node.childNodes ?? []) yield* elements(child)
 }
 
+const googleVerification = '/googlefe2005926eee2c9e.html'
+if (!files.has(googleVerification) || read(googleVerification) !== 'google-site-verification: ' + googleVerification.slice(1))
+  fail(googleVerification, 'missing or modified Search Console verification file')
+
 for (const file of files) {
   if (file !== '/.nojekyll' && statSync('dist' + file).size === 0) fail(file, 'empty file')
   if (/^\/(?:work\/drawings\/|art\/profile\.jpg$)|\.(?:dng|heic)$/i.test(file)) fail(file, 'private reference asset')
@@ -32,7 +36,7 @@ for (const file of files) {
     if (personal.test(content) || privateReference.test(content) || relocation.test(content))
       fail(file, 'private material in the public build')
   }
-  if (!file.endsWith('.html')) continue
+  if (!file.endsWith('.html') || file === googleVerification) continue
   if (/\/work\/drawings\/|\/art\/profile\.jpg/.test(read(file))) fail(file, 'reference asset in template')
   const path = file.replace(/\/index\.html$/, '/')
   const nodes = Array.from(elements(parse(read(file))), (node) => ({
