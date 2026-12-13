@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config'
+import { portfolioOrigin } from './src/data/site.mjs'
 export default defineConfig({
-  site: 'https://emelie-portfolio.emelie-fve03.workers.dev',
+  site: portfolioOrigin,
   output: 'static',
   devToolbar: { enabled: false },
   trailingSlash: 'always',

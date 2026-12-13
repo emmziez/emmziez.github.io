@@ -2,12 +2,19 @@ import { topics, restricted, localTopic, normalize } from '../src/data/emi'
 import { campaigns } from '../src/data/archive'
 import { projects } from '../src/data/projects'
 
+import { portfolioOrigin, workerOrigin } from '../src/data/site.mjs'
+
 type Env = {
+  ASSETS: { fetch(request: Request): Promise<Response> }
   AI: { run(model: string, payload: object): Promise<{response?: unknown}> }
   EMI_LIMIT: { limit(input: { key: string }): Promise<{ success: boolean }> }
 }
 const model = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
-const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }
+const headers = {
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+  'Access-Control-Allow-Origin': portfolioOrigin,
+}
 const reply = (data: object, status = 200) => Response.json(data, { headers, status })
 const names = [...campaigns.map(c => c.brand), ...projects.map(p => p.name), 'Triple B', 'ASET',
   'M Creative', 'Signal', 'Even Design', 'ODRG'].map(normalize)
@@ -29,10 +36,27 @@ async function read(request: Request) {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
+    if (!url.pathname.startsWith('/api/')) {
+      if (url.origin !== workerOrigin) return env.ASSETS.fetch(request)
+      if (request.method !== 'GET' && request.method !== 'HEAD') return reply({}, 405)
+      return Response.redirect(portfolioOrigin + url.pathname + url.search, 301)
+    }
     if (url.pathname === '/api/emi.json' && request.method === 'GET') return reply({ available: !!env.AI && !!env.EMI_LIMIT })
     if (url.pathname !== '/api/emi') return reply({}, 404)
+    const origin = request.headers.get('Origin')
+    if (origin !== url.origin && origin !== portfolioOrigin) return reply({}, 403)
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          ...headers,
+          'Access-Control-Allow-Methods': 'POST',
+          'Access-Control-Allow-Headers': 'Content-Type',
+          'Access-Control-Max-Age': '600',
+        },
+      })
+    }
     if (request.method !== 'POST') return reply({}, 405)
-    if (request.headers.get('Origin') !== url.origin) return reply({}, 403)
     if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') return reply({}, 415)
     const input = await read(request).catch(() => null)
     if (!['es','en'].includes(input?.lang) || typeof input?.question !== 'string'

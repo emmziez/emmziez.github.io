@@ -1,4 +1,5 @@
 import { translate } from '../data/profile'
+import { emiEndpoint } from '../data/site.mjs'
 import { localTopic, topics, restricted } from '../data/emi'
 
 const lang = document.documentElement.lang === 'en' ? 'en' : 'es'
@@ -17,7 +18,7 @@ const input = document.querySelector<HTMLInputElement>('#emi-input')!
 const form = document.querySelector<HTMLFormElement>('#emi-form')!
 const status = document.querySelector<HTMLElement>('#emi-status')!
 const note = document.querySelector<HTMLElement>('#emi-note')!
-const endpoint = '/api/emi'
+const endpoint = emiEndpoint(location.origin)
 let pending: AbortController | null = null
 let previous = ''
 let online = false

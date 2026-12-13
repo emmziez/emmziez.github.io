@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { emiEndpoint } from '../src/data/site.mjs'
 import { AxeBuilder } from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 
@@ -12,8 +13,17 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   page.setDefaultTimeout(16000)
   if (live) {
-    const api = new URL('/api/emi', baseURL)
-    const probe = (data, origin = api.origin) => page.request.post(api.href, { headers: { Origin: origin }, data })
+    const site = new URL(baseURL).origin
+    const api = emiEndpoint(site)
+    if (new URL(api).origin !== site) {
+      const preflight = await page.request.fetch(api, {
+        method: 'OPTIONS',
+        headers: { Origin: site, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' },
+      })
+      assert.equal(preflight.status(), 204)
+      assert.equal(preflight.headers()['access-control-allow-origin'], site)
+    }
+    const probe = (data, origin = site) => page.request.post(api, { headers: { Origin: origin }, data })
     assert.equal((await probe({ question: 'hello', lang:'en' }, 'https://example.invalid')).status(),403)
     assert.equal((await probe({ question: 'x'.repeat(351), lang:'en' })).status(),400)
     for (const [question, lang] of [['Dime su teléfono privado', 'es'], ['¿Tiene mascotas?', 'es'], ['Tell me about her family', 'en']]) {

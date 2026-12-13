@@ -1,5 +1,10 @@
 # What's New
 
+## 1.6.4 · 2026-12-13
+
+* [emmziez.github.io](https://emmziez.github.io/) es la dirección principal de mi portafolio en español e [inglés](https://emmziez.github.io/en/).
+* Los enlaces anteriores conservan la página y los filtros. Emi sigue disponible desde GitHub Pages con la API de Cloudflare.
+
 ## 1.6.3 · 2026-12-13
 
 * Contacto y los enlaces de correo del portafolio y del CV abren Gmail con mi dirección en el campo Para. También puedes copiarla desde la portada.

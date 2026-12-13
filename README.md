@@ -1,9 +1,9 @@
-<a href="https://emelie-portfolio.emelie-fve03.workers.dev/"><img src="./public/art/share.jpg" width="100%" alt="Emelie Rowland, diseñadora gráfica e ilustradora. Abrir mi portafolio."></a>
+<a href="https://emmziez.github.io/"><img src="./public/art/share.jpg" width="100%" alt="Emelie Rowland, diseñadora gráfica e ilustradora. Abrir mi portafolio."></a>
 
 <p align="center">
-  <a href="https://emelie-portfolio.emelie-fve03.workers.dev/"><strong>Ver portafolio</strong></a> &nbsp; · &nbsp;
-  <a href="https://emelie-portfolio.emelie-fve03.workers.dev/en/">English</a> &nbsp; · &nbsp;
-  <a href="https://emelie-portfolio.emelie-fve03.workers.dev/cv/">CV</a> &nbsp; · &nbsp;
+  <a href="https://emmziez.github.io/"><strong>Ver portafolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://emmziez.github.io/en/">English</a> &nbsp; · &nbsp;
+  <a href="https://emmziez.github.io/cv/">CV</a> &nbsp; · &nbsp;
   <a href="https://github.com/emmziez">Mi perfil</a> &nbsp; · &nbsp;
   <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emelie.fve03%40gmail.com" title="Redactar en Gmail">Contacto</a>
 </p>
@@ -14,10 +14,10 @@ En la portada de mi portafolio hay un gato escondido entre las flores. Dibujé e
 
 ### Dos proyectos para empezar
 
-* **[ASET Partners](https://emelie-portfolio.emelie-fve03.workers.dev/#identidad)**. En la A del logotipo combiné la silueta de una montaña con las curvas de la marca matriz. La guía muestra el símbolo en una gorra y la marca completa en un polo.
-* **[Cockpit](https://emelie-portfolio.emelie-fve03.workers.dev/proyectos/cockpit/)**. Diseñé la forma de distinguir una instrucción para un solo chat de otra que se aplica a todo un proyecto.
+* **[ASET Partners](https://emmziez.github.io/#identidad)**. En la A del logotipo combiné la silueta de una montaña con las curvas de la marca matriz. La guía muestra el símbolo en una gorra y la marca completa en un polo.
+* **[Cockpit](https://emmziez.github.io/proyectos/cockpit/)**. Diseñé la forma de distinguir una instrucción para un solo chat de otra que se aplica a todo un proyecto.
 
-[Explorar el archivo visual](https://emelie-portfolio.emelie-fve03.workers.dev/archivo/) · [Ver los cinco casos de la suite](https://emelie-portfolio.emelie-fve03.workers.dev/#apps)
+[Explorar el archivo visual](https://emmziez.github.io/archivo/) · [Ver los cinco casos de la suite](https://emmziez.github.io/#apps)
 
 <details>
 <summary><strong>Cómo está hecho el sitio</strong> · Astro, TypeScript, SVG y Cloudflare Workers AI</summary>
@@ -35,7 +35,7 @@ La portada en español está en [localhost:4321](http://localhost:4321/) y la in
 
 ### Emi, asistente del portafolio
 
-El avatar de Emi abre el chat en todas las páginas. El sitio en Cloudflare usa Workers AI. La vista estática utiliza respuestas locales. Para probar respuestas generadas, inicia una sesión local de Wrangler con tu propia cuenta de Cloudflare. Evita guardar claves en el repositorio.
+El avatar de Emi abre el chat en todas las páginas. El sitio en GitHub Pages consulta Workers AI en Cloudflare. La vista local de Astro utiliza respuestas preparadas. Para probar respuestas generadas, inicia una sesión local de Wrangler con tu propia cuenta de Cloudflare. Evita guardar claves en el repositorio.
 
 ```sh
 npm run build
@@ -46,7 +46,7 @@ Abre [la vista local con Emi](http://127.0.0.1:4326/). Con el servidor activo, `
 
 La página consulta `GET /api/emi.json` al abrir el chat. El Worker responde con la disponibilidad de la integración. Cuando está disponible, el navegador envía a `POST /api/emi` la pregunta, el idioma y el identificador del último tema. El Worker utiliza una selección de textos del portafolio para generar la respuesta. Las preguntas de contacto, tarifas y disponibilidad tienen respuestas preparadas. Las conversaciones viven en la memoria de la pestaña y se borran al recargar o usar el botón de reinicio. El servicio aplica un límite de 12 solicitudes de IA por minuto por IP en cada ubicación de Cloudflare. Si se alcanza, la interfaz usa las respuestas locales. Los enlaces se eligen en el sitio.
 
-El archivo estático `public/api/emi.json` activa el modo local en la vista de Astro. En producción, Cloudflare enruta `/api/*` al Worker antes de servir archivos estáticos. Las preguntas sobre la vida privada se descartan antes de llamar al modelo. El navegador comprueba el mismo filtro antes de enviar las preguntas.
+El archivo estático `public/api/emi.json` activa el modo local en la vista de Astro. En producción, `src/data/site.mjs` dirige las consultas de Emi a Cloudflare. El Worker acepta las solicitudes del portafolio y redirige las visitas a la web anterior hacia GitHub Pages. Las preguntas sobre la vida privada se descartan antes de llamar al modelo. El navegador comprueba el mismo filtro antes de enviar las preguntas.
 
 ### Editar
 
@@ -82,14 +82,14 @@ En otra sesión ejecuta `npm test`. El proyecto usa Astro 5, TypeScript y CSS. E
 
 ### Privacidad y publicación
 
-Este repositorio reúne el código y las piezas publicadas en el portafolio. El sitio en Cloudflare usa el Worker y los archivos de `dist/`. Las referencias internas de clientes y los originales sin publicar se conservan por separado.
+Este repositorio reúne el código y las piezas publicadas en el portafolio. GitHub Actions comprueba cada actualización de `main` y publica `dist/` en GitHub Pages. Cloudflare mantiene la API de Emi y redirige los enlaces antiguos a la misma ruta y consulta en el dominio nuevo. Las referencias internas de clientes y los originales sin publicar se conservan por separado.
 
-Antes de un despliegue, comprueba la cuenta con `npx wrangler whoami`, selecciona tu cuenta mediante `CLOUDFLARE_ACCOUNT_ID` y verifica que `astro.config.mjs` y `public/robots.txt` apunten al mismo dominio. Con la compilación revisada, ejecuta lo siguiente.
+Para actualizar el Worker, comprueba la cuenta con `npx wrangler whoami`, selecciona tu cuenta mediante `CLOUDFLARE_ACCOUNT_ID` y verifica que `src/data/site.mjs` y `public/robots.txt` apunten al mismo dominio del portafolio. Con la compilación revisada, ejecuta lo siguiente.
 
 ```sh
 npx wrangler deploy --dry-run
 npx wrangler deploy
-BASE_URL=https://emelie-portfolio.emelie-fve03.workers.dev npm run test:ai
+BASE_URL=https://emmziez.github.io npm run test:ai
 ```
 
 ### Material visual
