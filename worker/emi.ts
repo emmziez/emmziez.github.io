@@ -9,7 +9,7 @@ type Env = {
 const model = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }
 const reply = (data: object, status = 200) => Response.json(data, { headers, status })
-const names = [...campaigns.map(c => c.brand), ...projects.map(p => p.name), 'Triple B', 'ASET', 'Buco',
+const names = [...campaigns.map(c => c.brand), ...projects.map(p => p.name), 'Triple B', 'ASET',
   'M Creative', 'Signal', 'Even Design', 'ODRG'].map(normalize)
 async function read(request: Request) {
   const reader = request.body?.getReader()

@@ -12,10 +12,9 @@
 
 En la portada de mi portafolio hay un gato escondido entre las flores. Dibujé el jardín en dos capas de SVG para que los pétalos pudieran pasar por delante de mi retrato. Si mueves el cursor, el gato te sigue con la mirada. También puedes tocarlo.
 
-### Tres proyectos para empezar
+### Dos proyectos para empezar
 
 * **[ASET Partners](https://emelie-portfolio.emelie-fve03.workers.dev/#identidad)**. En la A del logotipo combiné la silueta de una montaña con las curvas de la marca matriz. La guía muestra el símbolo en una gorra y la marca completa en un polo.
-* **[Buco](https://emelie-portfolio.emelie-fve03.workers.dev/#buco)**. Dibujé los antojos que dan pie a una búsqueda. El naranja de la marca también señala dónde tocar para guardar un restaurante.
 * **[Cockpit](https://emelie-portfolio.emelie-fve03.workers.dev/proyectos/cockpit/)**. Diseñé la forma de distinguir una instrucción para un solo chat de otra que se aplica a todo un proyecto.
 
 [Explorar el archivo visual](https://emelie-portfolio.emelie-fve03.workers.dev/archivo/) · [Ver los cinco casos de la suite](https://emelie-portfolio.emelie-fve03.workers.dev/#apps)
@@ -69,7 +68,7 @@ El archivo estático `public/api/emi.json` activa el modo local en la vista de A
 | Extracto e idiomas del CV | `src/data/resume.ts` |
 | Selección para el CV con portafolio | `src/components/PortfolioPrint.astro` |
 
-Tras modificar el CV, mantén abierto el servidor local y ejecuta `npm run pdf` en otra sesión. Se necesita Google Chrome. El script genera el CV breve de una página A4 y la versión con dos páginas de proyectos. Comprueba el número de páginas en español e inglés. Los archivos de descarga están en `public/cv/`.
+Tras modificar el CV, mantén abierto el servidor local y ejecuta `npm run pdf` en otra sesión. Se necesita Google Chrome. El script genera el CV breve de una página A4 y la versión de dos páginas con una muestra de Cockpit Suite. Comprueba el número de páginas en español e inglés. Los archivos de descarga están en `public/cv/`.
 
 ### Verificar
 

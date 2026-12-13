@@ -10,7 +10,7 @@ interface Props {lang:Lang}
 const {lang}=Astro.props
 const t=translate(lang)
 const title=t('Archivo por cliente','Client archive')
-const description=t('Campañas, identidades de marca, menús e interfaces por cliente.','Social and email campaigns, brand identities, menus and UI by client.')
+const description=t('Campañas, identidades de marca y menús por cliente.','Social and email campaigns, brand identities and menus by client.')
 ---
 <Layout lang={lang} title={title} section="archivo" description={description}>
   <div class="wrap collection">

@@ -89,7 +89,7 @@ try {
         if (rect('.intro') && rect('.intro').top < rect('.bar').bottom) return 'intro overlaps menu'
         if (rect('.intro') && rect('.intro').bottom > rect('.dock').top) return 'intro overlaps dock'
         if (rect('.headshot')) {
-          const titles = Array.from(document.querySelectorAll('main h2, .buco h3'))
+          const titles = Array.from(document.querySelectorAll('main h2'))
           if (titles.length < 9 || new Set(titles.map(t => getComputedStyle(t).fontSize)).size !== 1)
             return 'section heading sizes differ'
           if (titles.some(t => t.scrollWidth > t.clientWidth + 5)) return 'title overflows'
@@ -141,10 +141,10 @@ try {
   await page.click('.intro .primary')
   await page.waitForURL('**/#proyectos')
   await page.waitForSelector('[data-section="proyectos"][aria-current]', { state: 'attached' })
-  await page.locator('.samples .photo').first().click()
-  assert.match(await page.getAttribute('#enlarged img', 'src'), /buco-1\.webp$/)
+  await page.locator('#identidad .brand-study .photo').first().click()
+  assert.match(await page.getAttribute('#enlarged img', 'src'), /aset-structure\.webp$/)
   await page.keyboard.press('ArrowRight')
-  assert.match(await page.getAttribute('#enlarged img', 'src'), /buco-3\.webp$/)
+  assert.match(await page.getAttribute('#enlarged img', 'src'), /aset-apparel\.webp$/)
   await page.keyboard.press('Escape')
   const download = page.waitForEvent('download')
   await page.click('.intro [download]')
@@ -162,7 +162,8 @@ try {
   }
   await page.goto('/archivo/')
   const visible = page.locator('.gallery .bundle:visible')
-  assert.equal(await visible.count(), 25)
+  assert.equal(await visible.count(), 24)
+  assert.equal(await page.locator('[data-filter="ui"]').count(), 0)
   const groups = await visible.evaluateAll(cards => cards.map(card => ({
     client: card.dataset.client,
     paths: Array.from(card.querySelectorAll('a.photo'), a => a.getAttribute('href')),
@@ -170,6 +171,7 @@ try {
   })))
   assert.equal(new Set(groups.map(g => g.client)).size, groups.length)
   const graphics = groups.flatMap(g => g.paths)
+  assert.equal(graphics.length, 68)
   assert.equal(new Set(graphics).size, graphics.length)
   for (const group of groups) {
     assert(group.paths.length >= 2, group.client + ' needs a series')
@@ -202,7 +204,7 @@ try {
   assert.equal(await page.locator('#enlarged').evaluate(e => e.scrollTop), 0)
   await page.keyboard.press('Escape')
   await page.click('[data-filter="branding"]')
-  assert.equal(await visible.count(), 3)
+  assert.equal(await visible.count(), 2)
   const guide = page.locator('.gallery [data-client="aset"]')
   assert.equal(await guide.locator('.photo').count(), 5)
   await guide.locator('button').click()
@@ -215,7 +217,7 @@ try {
   await page.click('[data-filter="editorial"]')
   assert.equal(await visible.count(), 1)
   await page.goBack()
-  assert.equal(await visible.count(), 3)
+  assert.equal(await visible.count(), 2)
   await page.goForward()
   assert.equal(await visible.count(), 1)
   await page.click('a[hreflang="en"]')

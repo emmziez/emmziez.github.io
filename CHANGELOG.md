@@ -1,8 +1,15 @@
 # What's New
 
+## 1.6.2 · 2026-12-13
+
+* El archivo visual reúne 68 piezas de 24 clientes. La portada, la biografía y las respuestas de Emi reflejan la selección actual en ambos idiomas.
+* El CV con portafolio tiene dos páginas, una con la trayectoria de Emelie y otra con una muestra de Cockpit Suite.
+
+[Ver el portafolio](https://emelie-portfolio.emelie-fve03.workers.dev/) · [English](https://emelie-portfolio.emelie-fve03.workers.dev/en/)
+
 ## 1.6.1 · 2026-12-13
 
-* El README de GitHub presenta los proyectos de ASET Partners, Buco y Cockpit junto al retrato de Emelie.
+* El README de GitHub presenta los proyectos de ASET Partners y Cockpit junto al retrato de Emelie.
 * La guía técnica se puede desplegar debajo de los proyectos.
 * Se añadió un botón para donar por PayPal en GitHub.
 
@@ -36,7 +43,7 @@
 * Proyectos abre con Black Friday de Blindside y las campañas de septiembre y octubre de WFF, Two Claws y Panda King.
 * Triple B Outdoors aparece exclusivamente en email marketing con tres extractos de octubre.
 * ASET Partners reúne las cinco páginas de identidad de marca. Los créditos distinguen el diseño del logotipo de ASET, la creación de líneas gráficas y la renovación de gráficas para redes.
-* El CV se actualizó en ambos idiomas. La versión con portafolio agrupa las muestras de Buco y Cockpit Suite.
+* El CV se actualizó en ambos idiomas. La versión con portafolio incluye muestras de Cockpit Suite.
 
 ## 1.3.0 · 2026-12-13
 
@@ -52,7 +59,7 @@
 * Jardín nocturno en SVG con un colibrí, flores y un gato interactivo. El fondo se puede editar por separado.
 * Primer plano ampliable editado con ImageGen a partir de la fotografía de Emelie.
 * 21 piezas comerciales en el archivo. Retiradas las ilustraciones personales y las fotos del teléfono de la web, las vistas previas y los PDF de esta edición.
-* Nuevas páginas de portafolio en ambos idiomas con Buco, campañas y Cockpit Suite.
+* Nuevas páginas de portafolio en ambos idiomas con campañas y Cockpit Suite.
 
 ## 1.1.0 · 2026-12-13
 

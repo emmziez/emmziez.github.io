@@ -5,7 +5,6 @@ export const categories = {
   email: l('Email marketing', 'Email marketing'),
   branding: l('Identidad de marca', 'Brand identity'),
   editorial: l('Menús', 'Menus'),
-  ui: l('Interfaces', 'Interfaces'),
 }
 export const roles = {
   line: l('Línea gráfica', 'Visual direction'),
@@ -68,13 +67,10 @@ export const tripleB = bundle('triple-b', 'Triple B Outdoors',
 export const asetGroup = bundle('aset', 'ASET Partners', categories.branding, ['branding'], '#872556',
   ['signal/aset-guide.webp', 'signal/aset-structure.webp', 'signal/aset-contrast.webp',
    'signal/aset-palette.webp', 'signal/aset-apparel.webp'])
-export const bucoGroup = bundle('buco', 'Buco', l('Identidad e interfaz', 'Brand Identity & UI'),
-  ['branding', 'ui'], '#b95123', ['buco-1.webp', 'buco-3.webp', 'buco-5.webp', 'buco-2.webp', 'buco-4.webp'])
 export const aset = asetGroup.items
-export const buco = bucoGroup.items.slice(0, 2)
 
 export const groups = [
-  ...campaigns.slice(0, 4), tripleB, asetGroup, ...campaigns.slice(4, 10), bucoGroup,
+  ...campaigns.slice(0, 4), tripleB, asetGroup, ...campaigns.slice(4, 10),
   bundle('lunch', 'Lunch & Dinner', l('Diseño de menú', 'Menu Design'), ['editorial'], '#915627',
     ['folio-3.png', 'folio-4.png']),
   bundle('meson', 'Meson', l('Aplicaciones de marca', 'Brand Applications'), ['branding'], '#584cc3',

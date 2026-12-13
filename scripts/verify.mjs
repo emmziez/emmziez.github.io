@@ -109,7 +109,7 @@ for (const [path, page] of pages) {
 if (pdfs.size < 4) fail('CV', 'expected both resume formats in Spanish and English')
 for (const path of pdfs) {
   const pdf = readFileSync('dist' + path, 'latin1')
-  const expectedPages = path.includes('Portfolio-') ? 3 : 1
+  const expectedPages = path.includes('Portfolio-') ? 2 : 1
   if (pdf.match(/\/Type\s*\/Page\b/g)?.length !== expectedPages) fail(path, 'unexpected page count')
   if (!pdf.startsWith('%PDF-') || !pdf.trimEnd().endsWith('%%EOF')) fail(path, 'invalid PDF')
 }

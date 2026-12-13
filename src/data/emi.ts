@@ -43,9 +43,6 @@ export function topics(lang: Lang): Topic[] {
   add('restaurants', /restaur|two claws|panda king|menu|carta|senaletica|signage/,
     'Para restaurantes, Emelie diseña menús, señalética y campañas por local. El carrusel de Two Claws explica el pedido en tres pasos. Panda King muestra cómo armar un poke bowl.',
     'Emelie designs menus, signage and local campaigns for restaurants. Her Two Claws carousel walks diners through three steps, while Panda King shows how to build a poke bowl.', archive, social)
-  add('buco', /buco/,
-    'En Buco, Emelie combinó dibujos de comida con una interfaz en naranja y verde. La app permite buscar restaurantes y guardar favoritos.',
-    'For Buco, Emelie paired food sketches with an orange and green interface for finding restaurants and saving favorites.', t('Ver Buco','Explore Buco'), '#buco')
   add('signal', /signal|trabaja ahora|actualmente|currently|social media|redes|contenido|content|campaign|campana|clientes|clients|brands|marcas/,
     'Emelie trabaja a distancia para Signal Interactive desde marzo de 2026. Planifica calendarios, diseña campañas, escribe textos, edita reels y revisa el rendimiento de las publicaciones.',
     'Emelie has worked remotely for Signal Interactive since March 2026. She plans content calendars, designs campaigns, writes captions, edits reels and reviews post performance.', archive, '#proyectos')
@@ -62,8 +59,8 @@ export function topics(lang: Lang): Topic[] {
     'Trabaja en español e inglés. En Cockpit Suite ha diseñado la web y probado las interfaces en ambos idiomas.',
     'She works in English and Spanish. For Cockpit Suite she designed the bilingual site and tested the interfaces in both languages.', bio, '#sobre-mi')
   add('art', /ilustr|illustrat(?!or)|dibu|draw|acuarel|watercolor|pint|paint|inspir|creatividad/,
-    'Emelie trabaja con lápiz, acuarela e ilustración digital. Para presentar la identidad de Buco dibujó una hamburguesa y una porción de pizza.',
-    'Emelie works in pencil, watercolor and digital illustration. She illustrated a burger and a slice of pizza for Buco’s brand presentation.', t('Ver Buco','Explore Buco'), '#buco')
+    'Emelie trabaja con lápiz, acuarela e ilustración digital.',
+    'Emelie works in pencil, watercolor and digital illustration.', bio, '#sobre-mi')
   add('location', /ubicac|based|location|california|donde trabaja/,
     'Emelie trabaja desde California, Estados Unidos.', 'Emelie is based in California, USA.', bio, '#sobre-mi')
   add('process', /proceso|metodo|metodologia|como trabaja|process|approach|workflow|how does she work/,

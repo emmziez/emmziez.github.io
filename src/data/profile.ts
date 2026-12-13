@@ -23,10 +23,6 @@ export const profile = {
   suite: 'https://cockpit-web.pages.dev/',
   about: [
     l(
-      'Me gusta que la ilustración tenga una tarea. En Buco, una app para encontrar restaurantes, dibujé una hamburguesa y una porción de pizza para presentar la marca a partir de un antojo.',
-      'I like giving an illustration a job to do. For Buco, a restaurant finder, I drew a burger and a slice of pizza to introduce the brand through a craving.',
-    ),
-    l(
       'En M Creative Agency pasé de gestionar redes a dirigir el equipo de diseño. Hoy, en Signal Interactive, desarrollo identidades y campañas que van del menú impreso a la pantalla del teléfono.',
       'At M Creative Agency, I went from managing social accounts to leading the design team. Today at Signal Interactive, I develop brand identities and campaigns for everything from printed menus to mobile screens.',
     ),

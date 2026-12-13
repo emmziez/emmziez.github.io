@@ -1,6 +1,6 @@
 ---
 import { home, translate, type Lang } from '../data/profile'
-import { aset, buco } from '../data/archive'
+import { aset } from '../data/archive'
 import Photo from './Photo.astro'
 import Icon from './Icon.astro'
 interface Props { lang: Lang }
@@ -40,19 +40,6 @@ const [cover, mark, contrast, palette, apparel] = aset
     <p>{t('Manual de marca y aplicaciones', 'Brand guide and applications')}</p>
     <a href={home(lang)+'archivo/?f=branding'} class="inline-link">{t('Ver identidades','View brand identities')} <Icon name="arrow" size={18}/></a>
   </div>
-  <div class="identity-head buco" id="buco">
-    <div>
-      <span class="tag"><Icon name="spark" size={16}/>{t('Identidad e interfaz','Brand identity and UI')}</span>
-      <h3>Buco<em>.</em></h3>
-    </div>
-    <p>{t(
-      'Usé el naranja de Buco como fondo de la pantalla de acceso. En la guía de restaurantes, ese mismo color marca dónde tocar para buscar, guardar favoritos o volver al inicio.',
-      'I used Buco’s orange as the backdrop for sign-in. In the restaurant guide, the same color draws attention to the controls for search, favorites and home.',
-    )}</p>
-  </div>
-  <div class="samples reveal">
-    {buco.map((item,i)=><Photo lang={lang} group="buco" src={'/work/'+item.path} alt={item.name[lang]} index={i+1}/>)}
-  </div>
 </section>
 <style>
 #identidad {
@@ -62,14 +49,7 @@ const [cover, mark, contrast, palette, apparel] = aset
 .identity-head p {max-width:51ch;flex:1 1 355px}
 .identity-foot {margin-top:22px;gap:12px;align-items:center}
 .identity-foot p {font-size:1rem}
-.buco {margin-top:clamp(52px,7vw,99px)}
-.buco h3 {font-size:var(--section-title)}
-.buco h3 em {margin:0;color:#ffae85}
-.buco .tag {color:#ffbf97}
-.samples,.brand-study {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:32px}
-.samples :global(.photo){aspect-ratio:16/9;border-radius:14px}
-.samples :global(.photo:hover){transform:translateY(-4px)}
-.brand-study {--gap:clamp(6px,1vw,12px);gap:var(--gap);grid-template-columns:1.15fr 1fr}
+.brand-study {display:grid;margin-top:32px;--gap:clamp(6px,1vw,12px);gap:var(--gap);grid-template-columns:1.15fr 1fr}
 .applications {display:grid;gap:var(--gap)}
 .signature-detail :global(.photo),.apparel span:not(.lens){position:relative;overflow:hidden;display:block}
 .signature-detail :global(.photo){aspect-ratio:358/175;background:#f6f6f6;border-radius:17px 4px 4px 4px}
@@ -94,7 +74,7 @@ const [cover, mark, contrast, palette, apparel] = aset
 .manual :global(.photo:last-child){transform:rotate(5deg)}
 .manual :global(.photo:is(:hover,:focus-visible)){z-index:2;transform:translateY(-5px) scale(1.06)}
 @media(max-width:780px){
-  .brand-study,.samples{grid-template-columns:minmax(0,1fr)}
+  .brand-study{grid-template-columns:minmax(0,1fr)}
   .signature-detail :global(.photo){border-radius:16px 16px 4px 4px}
   .apparel span:first-child {border-radius:4px}
   .manual{border-radius:4px 4px 16px 16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:8% 6%}

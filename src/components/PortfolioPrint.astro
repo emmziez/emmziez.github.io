@@ -1,17 +1,10 @@
 ---
 import { translate, profile, type Lang } from '../data/profile'
-import { bucoGroup } from '../data/archive'
 import { projects, slide, work } from '../data/projects'
 
 interface Props { lang: Lang }
 const { lang } = Astro.props
 const t = translate(lang)
-
-function sample(path: string, caption: string) {
-  const item = bucoGroup.items.find(piece => piece.path === path)
-  if (!item) throw new Error('Missing portfolio sample: ' + path)
-  return { src: '/work/' + path, alt: item.name[lang], caption }
-}
 
 function screen(slug: string, caption: string) {
   const app = projects.find(project => project.slug === slug)
@@ -20,81 +13,65 @@ function screen(slug: string, caption: string) {
   return { src: work(lang, shot.file + '.webp'), alt: shot.label[lang], caption: app.name + ' · ' + caption }
 }
 
-const pages = [
-  {
-    label: t('Diseño gráfico', 'Graphic design'),
-    title: 'Buco',
-    accent: t('Identidad y app', 'Brand & app'),
-    text: t(
-      'Buco ayuda a encontrar restaurantes cerca de ti. En la presentación de la marca combiné el logotipo con dibujos de comida. En la pantalla de acceso usé el naranja de la marca como fondo del formulario.',
-      'Buco helps people find nearby restaurants. I paired the logo with food sketches in the brand presentation and used the same orange behind the sign-in form in the app.',
-    ),
-    feature: [sample('buco-1.webp', '')],
-    heading: t('De la marca a la interfaz', 'From brand to interface'),
-    samples: ['buco-2.webp', 'buco-3.webp', 'buco-4.webp', 'buco-5.webp'].map(path => sample(path, '')),
-  },
-  {
-    label: t('Diseño de producto', 'Product design'),
-    title: 'Cockpit',
-    accent: 'Suite',
-    text: t(
-      'Diseño y desarrollo interfaces para cinco apps. En Cockpit, la barra lateral muestra a qué proyecto pertenece cada chat. En Tess, probé cuánto espacio necesita cada mesa para poder tocarla con el pulgar.',
-      'I design and build interfaces for five apps. In Cockpit, the sidebar shows which project each chat belongs to. In Tess, I tested how much space each table needs for someone to tap it with a thumb.',
-    ),
-    feature: [
-      screen('cockpit', t('Chat y proyectos', 'Chat and projects')),
-      screen('tess', t('Plano del salón', 'Floor plan')),
-    ],
-    heading: t('Carruseles de lanzamiento', 'Launch carousels'),
-    intro: t(
-      'Para cada portada elegí una tarea cotidiana, como comparar dos documentos o registrar una compra.',
-      'I built each cover around an everyday task, like comparing two documents or recording a purchase.',
-    ),
-    samples: projects.map(project => ({
-      src: slide(lang, project, 1),
-      alt: project.category[lang],
-      caption: project.name,
-    })),
-  },
-]
+const page = {
+  label: t('Diseño de producto', 'Product design'),
+  title: 'Cockpit',
+  accent: 'Suite',
+  text: t(
+    'Diseño y desarrollo interfaces para cinco apps. En Cockpit, la barra lateral muestra a qué proyecto pertenece cada chat. En Tess, probé cuánto espacio necesita cada mesa para poder tocarla con el pulgar.',
+    'I design and build interfaces for five apps. In Cockpit, the sidebar shows which project each chat belongs to. In Tess, I tested how much space each table needs for someone to tap it with a thumb.',
+  ),
+  feature: [
+    screen('cockpit', t('Chat y proyectos', 'Chat and projects')),
+    screen('tess', t('Plano del salón', 'Floor plan')),
+  ],
+  heading: t('Carruseles de lanzamiento', 'Launch carousels'),
+  intro: t(
+    'Para cada portada elegí una tarea cotidiana, como comparar dos documentos o registrar una compra.',
+    'I built each cover around an everyday task, like comparing two documents or recording a purchase.',
+  ),
+  samples: projects.map(project => ({
+    src: slide(lang, project, 1),
+    alt: project.category[lang],
+    caption: project.name,
+  })),
+}
 ---
 
-{pages.map((page, i) => (
-  <section class:list={['folio-page', { 'buco-study': i === 0 }]}>
-    <header>
-      <div class="page-name">
-        <img width="44" height="44" src="/art/emelie.svg" alt="" />
-        <strong>{profile.name}</strong>
-        <span>{page.label}</span>
-      </div>
-      <h2>{page.title} <em>{page.accent}</em></h2>
-    </header>
-    <p>{page.text}</p>
-    <div class:list={['hero-pair', { screens: page.feature.length === 2 }]}>
-      {page.feature.map(piece => (
-        <figure>
-          <img src={piece.src} alt={piece.alt} />
-          {piece.caption && <figcaption>{piece.caption}</figcaption>}
-        </figure>
-      ))}
+<section class="folio-page">
+  <header>
+    <div class="page-name">
+      <img width="44" height="44" src="/art/emelie.svg" alt="" />
+      <strong>{profile.name}</strong>
+      <span>{page.label}</span>
     </div>
-    <h3>{page.heading}</h3>
-    {page.intro && <p>{page.intro}</p>}
-    <div class="folio-row">
-      {page.samples.map(piece => (
-        <figure>
-          <img src={piece.src} alt={piece.alt} />
-          {piece.caption && <figcaption>{piece.caption}</figcaption>}
-        </figure>
-      ))}
-    </div>
-    <div class="byline">
-      <a href={'mailto:' + profile.contact}>{profile.contact}</a>
-      {page.intro && <a href={profile.suite}>{t('Visitar Cockpit Suite', 'Visit Cockpit Suite')}</a>}
-      <span>0{i + 2} / 03</span>
-    </div>
-  </section>
-))}
+    <h2>{page.title} <em>{page.accent}</em></h2>
+  </header>
+  <p>{page.text}</p>
+  <div class="hero-pair">
+    {page.feature.map(piece => (
+      <figure>
+        <img src={piece.src} alt={piece.alt} />
+        <figcaption>{piece.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <h3>{page.heading}</h3>
+  <p>{page.intro}</p>
+  <div class="folio-row">
+    {page.samples.map(piece => (
+      <figure>
+        <img src={piece.src} alt={piece.alt} />
+        <figcaption>{piece.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="byline">
+    <a href={'mailto:' + profile.contact}>{profile.contact}</a>
+    <a href={profile.suite}>{t('Visitar Cockpit Suite', 'Visit Cockpit Suite')}</a>
+    <span>02 / 02</span>
+  </div>
+</section>
 
 <style>
   .folio-page {
@@ -130,11 +107,8 @@ const pages = [
   h3 + p { margin: 2mm 0 0; }
   .hero-pair, .folio-row { display: grid; gap: 4mm; }
   /* Preserve the desktop and phone screens at the same height. */
-  .screens { grid-template-columns: 1.5434fr .4614fr; }
+  .hero-pair { grid-template-columns: 1.5434fr .4614fr; }
   .folio-row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 4mm; }
-  .buco-study .hero-pair { width: 80%; margin: 0 auto; }
-  .buco-study h3 { margin-top: 5mm; }
-  .buco-study .folio-row { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   figure { min-width: 0; }
   figure img { display: block; width: 100%; height: auto; }
   figcaption { font-size: 9pt; font-weight: 650; margin-top: 2mm; line-height: 1.3; }

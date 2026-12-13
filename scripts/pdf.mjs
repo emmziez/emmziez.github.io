@@ -58,7 +58,7 @@ try {
       tagged: true,
     })
     const total = dossier.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length ?? 0
-    if (total !== 3) throw new Error(url + ' produced ' + total + ' pages, expected three for portfolio')
+    if (total !== 2) throw new Error(url + ' produced ' + total + ' pages, expected two for portfolio')
     files.set('public/cv/Emelie-Rowland-Portfolio-' + lang + '.pdf', dossier)
   }
   await mkdir('public/cv', { recursive: true })
