@@ -1,0 +1,229 @@
+---
+import PortfolioPrint from '../../../components/PortfolioPrint.astro'
+import Layout from '../../../components/Layout.astro'
+import Icon from '../../../components/Icon.astro'
+import { experience, education, pdf, dossier, profile, tools, translate, type Lang } from '../../../data/profile'
+import { resume } from '../../../data/resume'
+import { paths } from '../../../data/routes'
+
+export const getStaticPaths = paths
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = translate(lang)
+const [firstName, ...familyNames] = profile.name.split(' ')
+const summary = resume.summary[lang]
+---
+
+<Layout lang={lang} section="cv" title={t('Currículum','Résumé')} description={summary}>
+  <div class="resume">
+    <div class="actions">
+      <button type="button" id="print-cv" class="btn secondary">
+        <Icon name="print" size={18}/>{t('Imprimir','Print')}
+      </button>
+      <a class="btn primary" href={pdf(lang)} download>
+        <Icon name="download" size={18}/>{t('Descargar PDF','Download PDF')}
+      </a>
+      <a class="btn secondary" href={dossier(lang)} download>
+        <Icon name="download" size={18}/>{t('CV y portafolio','Résumé and portfolio')}
+      </a>
+    </div>
+    <article class="sheet" aria-labelledby="cv-name">
+      <div class="masthead">
+        <div class="identity">
+          <img src="/art/emelie.svg" width="90" height="90" alt="" />
+          <div>
+            <h1 id="cv-name">{firstName} <em>{familyNames.join(' ')}</em></h1>
+            <p class="role">{profile.title[lang]}</p>
+          </div>
+        </div>
+        <address>
+          <span>{profile.location[lang]}</span>
+          <a href={'mailto:'+profile.contact}>{profile.contact}</a>
+          <div><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></div>
+        </address>
+      </div>
+      <p class="summary">{summary}</p>
+      <div class="columns">
+        <section class="experience">
+          <h2>{t('Experiencia','Experience')}</h2>
+          {experience.map(({ org, period, job, detail, url }) => (
+            <div class="position">
+              {url && <h2>{t('Proyecto personal','Personal project')}</h2>}
+              <div class="company">
+                <h3>{url ? <a href={url}>{org}</a> : org}</h3>
+                <span>{period[lang]}</span>
+              </div>
+              <p class="job">{job[lang]}</p>
+              {detail.length > 1
+                ? <ul>{detail.map(item => <li>{item[lang]}</li>)}</ul>
+                : <p>{detail[0][lang]}</p>}
+            </div>
+          ))}
+        </section>
+        <div class="background">
+          <section>
+            <h2>{t('Formación','Education')}</h2>
+            {education.map(item => {
+              const [school, description] = item[lang].split(' · ')
+              return <p class="school"><strong>{school}</strong>{description}</p>
+            })}
+          </section>
+          <section>
+            <h2>{t('Competencias','Skills')}</h2>
+            <dl>
+              {tools.map(([area, skills]) => (
+                <div>
+                  <dt>{area[lang]}</dt>
+                  <dd>{skills[lang]}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section>
+            <h2>{t('Idiomas','Languages')}</h2>
+            <p>{resume.languages[lang]}</p>
+          </section>
+        </div>
+      </div>
+    </article>
+    <template id="print-work"><PortfolioPrint lang={lang}/></template>
+  </div>
+</Layout>
+
+<script>
+  document.querySelector('#print-cv')?.addEventListener('click', () => window.print())
+</script>
+
+<style>
+  .resume {
+    background: var(--paper);
+    padding: 125px max(12px, 4vw) 80px;
+  }
+  .actions, .sheet { max-width: 1040px; margin-inline: auto; }
+  .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+  .sheet {
+    --berry: #62398b;
+    --charcoal: #28222b;
+    --coral: #bca1d6;
+    font: 400 17px/1.48 'DM Sans', sans-serif;
+    color: #39323a;
+    background: #fffefa;
+    padding: clamp(22px, 5vw, 68px);
+    border-radius: 12px;
+    box-shadow: 0 15px 55px #542a1812, 0 1px 4px #542a1814;
+    color-scheme: light;
+  }
+  .sheet :is(h1, h2, h3, p, dl, dd) { margin: 0; }
+  .sheet p { font: inherit; color: inherit; }
+  .sheet :is(h1, h2, h3, strong, dt) {
+    color: var(--charcoal);
+    font-family: Manrope, sans-serif;
+    font-weight: 800;
+  }
+  .masthead, .company {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .2em 1em;
+  }
+  .identity { display: flex; align-items: center; gap: .72em; }
+  .identity img { width: 5.4em; margin-left: -.9em; }
+  .sheet h1 {
+    font-size: clamp(2.2rem, 5.2vw, 3.55rem);
+    line-height: 1;
+    letter-spacing: -.065em;
+  }
+  .sheet h1 em {
+    color: var(--berry);
+    font: italic 470 1em/1 Fraunces, Georgia, serif;
+    letter-spacing: -.06em;
+    margin-left: .085em;
+  }
+  .sheet .role { margin-top: .36em; font-size: 1.15em; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+  .sheet .job, .sheet a { color: var(--berry); }
+  address { font-style: normal; text-align: right; font-size: .93em; line-height: 1.65; }
+  address span { display: block; }
+  address div { display: flex; gap: 1em; justify-content: flex-end; }
+  .sheet a { font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+  .sheet a:focus-visible { outline-color: var(--berry); }
+  .summary { padding-block: 1.35em 1.45em; }
+  .columns {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 3em;
+    border-top: 2px solid var(--coral);
+    padding-top: 1.5em;
+  }
+  .sheet h2 {
+    margin-bottom: 1.2em;
+    color: var(--berry);
+    font-size: .84em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+  }
+  .background h2 { font-size: .89em; }
+  .sheet h3 { font-size: 1.34em; letter-spacing: -.04em; line-height: 1.25; }
+  .sheet h3 a { font-weight: inherit; color: inherit; text-decoration-color: var(--coral); }
+  .company span { font-size: .86em; color: #554950; font-variant-numeric: tabular-nums; }
+  .sheet .job { margin-block: .22em .5em; font-weight: 700; }
+  .position + .position { margin-top: 1.28em; padding-top: 1.28em; border-top: 1px solid #ddcfca; }
+  .position ul { padding-left: 1.1em; }
+  .position li::marker { color: var(--berry); }
+  .position li + li { margin-top: .42em; }
+  .background { font-size: .94em; line-height: 1.4; }
+  .school strong { display: block; }
+  .school + .school, dl div + div { margin-top: .75em; }
+  .background section + section { margin-top: 1.72em; }
+  @media screen {
+    .sheet {
+      --berry: #d4bbff;
+      --charcoal: #fff9f4;
+      --coral: #9d7abc;
+      color: #ded8eb;
+      background: var(--panel);
+      border: var(--line);
+      box-shadow: 0 12px 52px #06051044;
+      color-scheme: dark;
+    }
+    .identity img { filter: brightness(0) invert(1); }
+    .company span { color: var(--muted); }
+    .position + .position { border-top: var(--line); }
+  }
+  @media screen and (max-width: 880px) {
+    .resume { padding-top: 105px; }
+    .masthead { align-items: flex-start; flex-direction: column; gap: 1.15em; }
+    address { text-align: left; }
+    address div { justify-content: flex-start; }
+    .columns { grid-template-columns: 1fr; gap: 2em; }
+    .actions { gap: 8px; }
+    .actions .btn { padding-inline: .8em; font-size: 14px; }
+  }
+  @media screen and (max-width: 540px) {
+    .sheet { font-size: 16px; }
+    .identity { flex-direction: column; align-items: flex-start; gap: .25em; }
+    .identity img { width: 3.5em; margin-left: -.6em; }
+    .sheet h1 { font-size: clamp(1.9rem, 9.3vw, 3rem); }
+    .sheet .role { font-size: 1.04em; }
+  }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    :global(html:root), :global(body.page-cv), .resume, .sheet {
+      background: white;
+      padding: 0;
+      margin: 0;
+      max-width: none;
+      min-height: 0;
+      box-shadow: none;
+      border-radius: 0;
+      color-scheme: light;
+      print-color-adjust: exact;
+    }
+    :global(.page-cv > :not(main)), .actions { display: none !important; }
+    .sheet { font-size: 10pt; line-height: 1.4; }
+    .sheet h1 { font-size: 32pt; }
+    .columns { gap: 8mm; }
+    .position, .background section { break-inside: avoid; }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import Layout from '../../../components/Layout.astro'
+import Photo from '../../../components/Photo.astro'
+import Icon from '../../../components/Icon.astro'
+import { cases } from '../../../data/routes'
+import campaign from '../../../data/campaign.json'
+import { translate,home,profile,type Lang } from '../../../data/profile'
+import { projects,chapters,slide,work,type Project } from '../../../data/projects'
+import '../../../styles/case.css'
+export const getStaticPaths=cases
+interface Props { lang:Lang;project:Project;index:number }
+const {lang,project:p,index}=Astro.props
+const t=translate(lang)
+const next=projects[(index+1)%projects.length]
+const metadata=[[t('Cliente','Client'),'Cockpit Suite'],[t('Mi rol','My role'),p.role[lang]],[t('Herramientas','Tools'),p.tools],[t('Año','Year'),'2026']]
+const description=p.summary[lang]
+const story=campaign[p.slug as keyof typeof campaign][lang]
+---
+<Layout lang={lang} section="proyectos" title={p.name+' · '+p.category[lang]} description={description}>
+  <article class="case wrap" style={'--app:'+p.color}>
+    <a class="inline-link" href={home(lang)+'#proyectos'}><Icon name="left" size={16}/> {t('Todos los proyectos','All projects')}</a>
+    <div class="case-head">
+      <div>
+        <span class="tag">{p.category[lang]}</span>
+        <h1>{p.name}<em>.</em></h1>
+        <p>{description}</p>
+        <div class="case-links">
+        <a class="inline-link" href={profile.suite+(p.slug==='obliterate'?'':'#'+p.slug)}>{t('Sitio de la suite','Suite website')} <Icon name="up" size={15}/></a>
+        {p.slug==='cockpit'&& <a class="inline-link" href={profile.repository}><Icon name="github"/> {t('Mi fork en GitHub','My GitHub fork')} <Icon name="up" size={15}/></a>}
+        </div>
+      </div>
+      <div class="showcase">
+        {[1,2].map(n=><Photo lang={lang} group="slides" alt={story[n-1][0]} src={slide(lang,p,n)} eager/>)}
+      </div>
+    </div>
+    <dl class="meta">{metadata.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    <div class="case-content">
+      <nav class="outline" aria-label={t('Índice del caso','Case contents')}>
+        {chapters.map((c,i)=><a href={'#parte-'+(i+1)}><span>0{i+1}</span> {c[lang]}</a>)}
+      </nav>
+      <div class="narrative">
+        {chapters.map((c,i)=><section id={'parte-'+(i+1)}>
+          <h2>{c[lang]}</h2>
+          <p>{p.copy[i][lang]}</p>
+          {i===1&&<div class:list={['screens',{phones:['kepler','tess'].includes(p.slug)}]}>
+            {p.shots.map(s=><figure>
+              <Photo lang={lang} group="screens" src={work(lang,s.file+'.webp')} alt={s.label[lang]}/>
+              <figcaption>{s.label[lang]}</figcaption>
+            </figure>)}
+          </div>}
+          {i===2&&<div class="campaign">{[3,4,5].map(n=><Photo lang={lang} group="slides" alt={story[n-1][0]} src={slide(lang,p,n)}/>)}</div>}
+          {i===3&&<div class="film">
+            <video aria-label={t('Reel de ','Reel for ')+p.name} controls playsinline preload="none" poster={slide(lang,p,1)} src={work(lang,p.name+'.mp4')}>
+              <track kind="captions" srclang={lang} label={t('Español','English')} src={work(lang,p.slug+'.vtt')}/>
+            </video>
+            <div>
+              <span class="tag">{t('Campaña de lanzamiento','Launch campaign')}</span>
+              <h3>{t('Del carrusel al reel','From carousel to reel')}</h3>
+              <p>{t('Una misma secuencia en dos formatos. Para el video vertical adapté el ritmo de lectura y animé las ilustraciones. Preparé versiones en español e inglés.', 'One sequence in two formats. I adjusted the reading pace and animated the illustrations for vertical video, with Spanish and English editions.')}</p>
+              <details>
+                <summary>{t('Leer el guion','Read the script')}</summary>
+                <ol>{story.map(([title,text])=><li><strong>{title}</strong> {text}</li>)}</ol>
+              </details>
+              {p.slug==='cockpit'&&<a class="inline-link" href={profile.repository+'/commit/fa452361a0b8a625d705aefd2dc5bfe2a2d2c2da'}>{t('Mi trabajo en la web','My website contribution')}<Icon name="up" size={16}/></a>}
+            </div>
+          </div>}
+        </section>)}
+      </div>
+    </div>
+    <a class="next-project" href={home(lang)+'proyectos/'+next.slug+'/'}>
+      <span class="tag">{t('Siguiente proyecto','Next project')}</span>
+      <span>{next.name} <Icon name="arrow" size={36}/></span>
+    </a>
+  </article>
+</Layout>

@@ -1,0 +1,55 @@
+---
+import { tripleB } from '../data/archive'
+import { translate, type Lang } from '../data/profile'
+import Icon from './Icon.astro'
+import Photo from './Photo.astro'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = translate(lang)
+---
+<section id="email-marketing" aria-labelledby="email-heading">
+  <div class="email-header">
+    <div>
+      <span class="tag"><Icon name="mail" size={18}/> Signal Interactive · {t('Octubre', 'October')}</span>
+      <h2 id="email-heading">Email <em>marketing.</em></h2>
+    </div>
+    <div>
+      <h3>{tripleB.brand}</h3>
+      <p>{t(
+        'Para los correos de octubre usé una misma plantilla de tres maneras. En la cabecera combiné una foto y un botón. Debajo, dejé espacio para comparar dos prendas, destacar una camiseta o presentar una colección.',
+        'I used one template three ways for the October emails. Each opens with a photo and a button. Below, I left room to compare two flannels, feature a single tee or show a collection.',
+      )}</p>
+    </div>
+  </div>
+  <div class="mail-set reveal" data-client="triple-b">
+    {tripleB.items.map((item, i) => (
+      <Photo {lang} group={tripleB.id} src={'/work/' + item.path} alt={item.name[lang]} index={i + 1}/>
+    ))}
+  </div>
+  <p class="note">{t('Extractos de tres correos de octubre', 'Excerpts from three October emails')}</p>
+</section>
+<style>
+#email-marketing {
+  margin-top:clamp(72px,9vw,136px);
+  border-top:var(--line);padding-top:clamp(48px,6.5vw,94px);
+}
+.email-header {display:flex;align-items:end;justify-content:space-between;gap:20px 5%;flex-wrap:wrap}
+.email-header h3 {font-size:var(--client-title);margin-bottom:10px}
+.email-header>div:last-child {flex:1 1 320px;max-width:52ch}
+.mail-set {
+  margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;
+  padding:5%;gap:3%;border-radius:24px;
+  background:radial-gradient(ellipse at 30% 0%,#bd8661,transparent 80%),
+    linear-gradient(145deg,#634132,#293f37 95%);
+}
+.mail-set :global(.photo) {border-radius:5px;box-shadow:0 16px 26px #190d0d47}
+.mail-set :global(.photo:first-child) {transform:rotate(-3deg);aspect-ratio:1080/1948}
+.mail-set :global(.photo:nth-child(2)) {aspect-ratio:1080/2056}
+.mail-set :global(.photo:last-child) {transform:rotate(3deg);aspect-ratio:1080/1569}
+.mail-set :global(.photo:is(:hover,:focus-visible)) {transform:translateY(-5px) scale(1.05);z-index:1}
+.note {font-size:.93rem;margin-top:14px;text-align:center}
+@media(max-width:600px){
+  .mail-set {border-radius:16px;margin-top:24px;padding:7% 4%}
+  .mail-set :global(.lens) {display:none}
+}
+</style>

@@ -1,0 +1,79 @@
+---
+import { home, translate, profile, type Lang } from '../data/profile'
+import Icon from './Icon.astro'
+import Emi from './Emi.astro'
+import '../styles/global.css'
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+import dm from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
+import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url'
+interface Props {lang:Lang; title:string; description?:string; section?:string}
+const {lang,title,description=profile.tagline[lang],section='inicio'}=Astro.props
+const t=translate(lang), base=home(lang)
+const path=Astro.url.pathname.substring(base.length)
+const es='/'+path, en='/en/'+path
+const url=(s:string)=>new URL(s,Astro.site).href
+const fullTitle=section==='inicio'?profile.name+' | '+title:title+' | '+profile.name
+const links=[
+  ['inicio',t('Inicio','Home'),base+'#inicio'],
+  ['proyectos',t('Proyectos','Projects'),base+'#proyectos'], ['archivo',t('Archivo','Archive'),base+'archivo/'], ['sobre-mi',t('Sobre mí','About'),base+'#sobre-mi'], ['cv','CV',base+'cv/']
+]
+const schema={'@context':'https://schema.org','@type':'Person', name:profile.name, url:url(base), image:url('/art/emelie.webp'),sameAs:[profile.linkedin,profile.github], knowsLanguage:['es','en'], jobTitle:profile.title[lang],description:profile.tagline[lang]}
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}/><meta name="author" content={profile.name}/>
+  <meta name="theme-color" content="#100e1c"/><link rel="icon" href="/art/emelie.svg"/>
+  <link rel="canonical" href={url(Astro.url.pathname)}/>
+  <link rel="alternate" hreflang="es" href={url(es)}/><link rel="alternate" hreflang="en" href={url(en)}/>
+  <link rel="alternate" hreflang="x-default" href={url(es)}/>
+  <meta property="og:type" content="website"/><meta property="og:site_name" content={profile.name}/>
+  <meta property="og:title" content={fullTitle}/><meta property="og:description" content={description}/>
+  <meta property="og:url" content={url(Astro.url.pathname)}/><meta property="og:image" content={url('/art/share.jpg')}/>
+  <meta property="og:locale" content={t('es_US','en_US')}/><meta name="twitter:card" content="summary_large_image"/>
+  {[manrope,dm,fraunces].map(href=><link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous"/>)}
+  <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+  <script is:inline>
+    try { document.documentElement.dataset.motion = localStorage.getItem('er-motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off':'on') } catch {}
+  </script>
+</head>
+<body class={'page-'+section}>
+<a class="skip" href="#main">{t('Saltar al contenido','Skip to content')}</a>
+<header class="bar" id="header">
+  <a class="signature" href={base+'#inicio'} aria-label="Emelie Rowland"><img src="/art/emelie.svg" alt="" width="54" height="54"/></a>
+  <nav id="menu" aria-label={t('Navegación','Navigation')}>
+    {links.map(([id,label,href])=><a data-section={id} aria-current={section===id?'location':undefined} href={href}>{label}</a>)}
+  </nav>
+  <div class="settings">
+    <div class="lang">
+      <a href={es} lang="es" hreflang="es" aria-label="ES · Español" aria-current={lang==='es'?'page':undefined}>ES</a><span></span>
+      <a href={en} lang="en" hreflang="en" aria-label="EN · English" aria-current={lang==='en'?'page':undefined}>EN</a>
+    </div>
+    <button class="motion round" data-pause={t('Pausar animaciones','Pause animations')} data-play={t('Reanudar animaciones','Resume animations')} aria-label={t('Pausar animaciones','Pause animations')}><Icon name="pause" size={17}/><Icon name="play" size={16}/></button>
+    <a class="contact-link" href={base+'#contacto'}>{t('Contacto','Contact')}<Icon name="up" size={16}/></a>
+    <button class="menu-toggle round" aria-controls="menu" aria-expanded="false" aria-label={t('Menú','Menu')}><Icon name="menu"/><Icon name="close"/></button>
+  </div>
+</header>
+<Emi {lang}/>
+<main id="main"><slot/></main>
+<footer>
+  <div class="wrap foot"><a href={base+'#inicio'}>© 2026 Emelie Rowland</a>
+    <div><a href={profile.linkedin}>LinkedIn <Icon name="up" size={14}/></a><a href={profile.github}>GitHub <Icon name="up" size={14}/></a>
+    <a href={'mailto:'+profile.contact}>{t('Correo','Email')} <Icon name="up" size={14}/></a></div>
+  </div>
+</footer>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="view-content">
+    <button class="round close" aria-label={t('Cerrar','Close')} autofocus><Icon name="close"/></button>
+    <button class="round prev" aria-label={t('Anterior','Previous')}><Icon name="left"/></button>
+    <figure><div id="enlarged"></div><figcaption id="caption" aria-live="polite"></figcaption></figure>
+    <button class="round next" aria-label={t('Siguiente','Next')}><Icon name="right"/></button>
+  </div>
+</dialog>
+<script>
+  import '../scripts/site'
+</script>
+</body>
+</html>

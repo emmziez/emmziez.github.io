@@ -1,0 +1,87 @@
+---
+import { translate, type Lang } from '../data/profile'
+import Icon from './Icon.astro'
+import '../styles/emi.css'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = translate(lang)
+const open = t('Pregúntale a Emi', 'Ask Emi')
+const reset = t('Borrar esta conversación', 'Clear this conversation')
+const prompts = [
+  t('¿En qué se especializa?', 'What does she specialize in?'),
+  t('¿Qué diseñó para ASET?', 'What did she design for ASET?'),
+  t('¿Qué hizo en Cockpit Suite?', 'What was her role in Cockpit Suite?'),
+  t('¿Está disponible?', 'Is she available?'),
+]
+---
+<button id="emi-open" type="button" aria-haspopup="dialog" aria-controls="emi" aria-expanded="false"
+  aria-label={open} title={open} hidden>
+  <img width="90" height="90" src="/art/emi.webp" alt=""/>
+  <span class="emi-callout" aria-hidden="true">{open}</span>
+  <span class="emi-badge" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<dialog id="emi" aria-labelledby="emi-name">
+  <div class="emi-card">
+    <div class="emi-top">
+      <div class="emi-portrait"><img src="/art/emi.webp" alt="" width="58" height="58"/></div>
+      <div class="emi-id">
+        <h2 id="emi-name">Emi <Icon name="spark" size={13}/></h2>
+        <span id="emi-status">{t('Guía del portafolio','Portfolio guide')}</span>
+      </div>
+      <svg class="emi-flower" viewBox="0 0 112 92" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="emi-petal" x1=".5" x2=".5" y1="1" y2="0">
+            <stop stop-color="#af467e"/><stop offset=".55" stop-color="#f68fab"/><stop offset="1" stop-color="#ffc0bc"/>
+          </linearGradient>
+        </defs>
+        <path d="M39 94Q67 79 66 43M50 86Q28 78 22 61M59 75Q78 71 86 61" stroke="#ae92d8" stroke-width="1.7"/>
+        <path fill="#8a6ab4" d="M38 80Q4 82 4 55Q28 56 38 80M72 71Q82 44 107 52Q101 72 72 71"/>
+        <path fill="#bc9dde" d="M53 84Q74 68 95 86Q69 97 53 84M28 72Q21 61 29 43Q43 55 28 72"/>
+        <path d="M8 59Q23 65 38 80M73 70L103 54M54 84L86 85" stroke="#e9bdeb" stroke-linecap="round"/>
+        <g transform="translate(65 38) rotate(16)">
+          {[0,72,144,216,288].map(angle => <g transform={'rotate('+angle+')'}>
+            <path d="M0 2C-8-2-18-17-11-25Q-7-30 0-27Q8-32 13-24C17-15 9-4 0 2Z" fill="url(#emi-petal)"/>
+            <path d="M0 0Q-2-13-7-20M1-4Q3-16 8-21" stroke="#b74371" opacity=".42" stroke-width=".8"/>
+          </g>)}
+          <circle r="6.7" fill="#952961"/>
+          {Array.from({length:10},(_,i) => <g transform={'rotate('+i*36+')'}>
+            <path d="M0-1L1-10" stroke="#feca81"/>
+            <ellipse cx="1" cy="-10" rx="1.2" ry="1.8" fill="#ffdd91"/>
+          </g>)}
+          <circle r="3" fill="#ffba73"/>
+        </g>
+      </svg>
+      <button id="emi-reset" type="button" title={reset} aria-label={reset} disabled>
+        <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5v5h5M4 10a8 8 0 1 1 2 8"/>
+        </svg>
+      </button>
+      <button id="emi-close" type="button" aria-label={t('Cerrar el chat','Close chat')}><Icon name="close"/></button>
+    </div>
+    <div id="emi-feed" tabindex="0" role="region" aria-label={t('Conversación con Emi', 'Chat with Emi')}>
+      <div class="emi-greeting">
+        <strong>{t('¿Por dónde empezamos?', 'Where would you like to start?')}</strong>
+        <p>{t('Puedo mostrarte el trabajo de Emelie o contarte qué hizo en un proyecto concreto.', 'I can show you Emelie’s work or walk you through her role in a project.')}</p>
+      </div>
+      <div id="emi-prompts">
+        {prompts.map(prompt => <button type="button">{prompt}<Icon name="up" size={15}/></button>)}
+      </div>
+      <div id="emi-log" role="log" aria-live="polite" aria-relevant="additions" aria-label={t('Mensajes','Messages')}></div>
+      <span id="emi-wait" role="status" hidden>{t('Emi está escribiendo…', 'Emi is typing…')}</span>
+    </div>
+    <div class="emi-bottom">
+      <form id="emi-form">
+        <input id="emi-input" type="text" maxlength="350" autocomplete="off" required enterkeyhint="send"
+          aria-label={t('Tu pregunta sobre Emelie','Your question about Emelie')}
+          placeholder={t('Pregunta sobre Emelie…','Ask about Emelie…')} aria-describedby="emi-note"/>
+        <button id="emi-send" type="submit" aria-label={t('Enviar pregunta','Send question')} disabled>
+          <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 10 18-7-7 18-3-8z M11 13 21 3"/></svg>
+        </button>
+      </form>
+      <small id="emi-note">{t('Usa información del portafolio.', 'Uses information from this portfolio.')}</small>
+    </div>
+  </div>
+</dialog>
+<script>
+  import '../scripts/emi'
+</script>

@@ -1,0 +1,69 @@
+---
+const stars = [
+  [78,255,6], [138,132,10], [158,109,4], [259,48,7], [520,81,8],
+  [201,285,5], [642,304,6], [673,205,9], [687,184,3], [458,44,4],
+]
+---
+<svg class="night" viewBox="0 0 720 700" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1=".18" y1=".04" x2=".73" y2=".94">
+      <stop stop-color="#332957"/><stop offset=".42" stop-color="#694994"/>
+      <stop offset=".76" stop-color="#a9618f"/><stop offset="1" stop-color="#e7a186"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".05" y1=".36" x2=".9" y2=".62">
+      <stop stop-color="#f7c3b7"/><stop offset=".43" stop-color="#ab87ef" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ffd2a9"/>
+    </linearGradient>
+    <linearGradient id="wing" x1=".06" y1="1" x2=".94" y2=".03">
+      <stop stop-color="#55448e"/><stop offset=".37" stop-color="#9574d8"/>
+      <stop offset=".8" stop-color="#f6b3cb"/><stop offset="1" stop-color="#ffdeab"/>
+    </linearGradient>
+    <linearGradient id="plume" x1="0" y1="0" x2=".85" y2=".9">
+      <stop stop-color="#a4ebd7"/><stop offset=".43" stop-color="#4a9baf"/>
+      <stop offset="1" stop-color="#423773"/>
+    </linearGradient>
+    <linearGradient id="breast" x1="0" x2=".65" y2="1">
+      <stop stop-color="#ffe7c8"/><stop offset=".52" stop-color="#fac0ad"/><stop offset="1" stop-color="#9979bf"/>
+    </linearGradient>
+    <path id="star" d="M0 -1.35Q.1 -.14 1 0Q.1 .12 0 1.35Q-.1 .12-1 0Q-.1-.14 0-1.35Z" fill="currentColor"/>
+    <clipPath id="horizon"><circle cx="366" cy="335" r="250"/></clipPath>
+  </defs>
+  <circle cx="366" cy="335" r="250" fill="url(#sky)"/>
+  <g clip-path="url(#horizon)">
+    <path d="M96 288C163 336 215 285 304 304S493 344 625 258V610H92Z" fill="#393165" opacity=".22"/>
+    <path d="M78 327C192 381 228 322 309 334S481 378 637 290V596H80Z" fill="#332b5e" opacity=".37"/>
+    <path d="M106 365C194 414 234 356 289 373S499 430 636 354V596H91Z" fill="#201f46" opacity=".49"/>
+    <path d="M180 196A24 24 0 1 0 192 238A25 25 0 0 1 180 196Z" fill="#ffe1b8"/>
+    <g fill="#ffe3d2" opacity=".8">
+      <circle cx="244" cy="150" r="1.4"/><circle cx="186" cy="211" r="1.6"/>
+      <circle cx="204" cy="258" r="1"/><circle cx="532" cy="256" r="1.2"/>
+      <circle cx="482" cy="149" r="1.5"/><circle cx="554" cy="276" r="1.5"/>
+    </g>
+  </g>
+  <circle cx="366" cy="335" r="265" stroke="url(#rim)" stroke-width="1.25"/>
+  <path d="M88 332A278 278 0 0 1 232 91M441 67A278 278 0 0 1 532 112M613 211A277 277 0 0 1 640 376" stroke="url(#rim)" opacity=".67"/>
+  <g fill="#ffdbb6">
+    <circle cx="232" cy="91" r="3"/><circle cx="441" cy="67" r="2.7"/>
+    <circle cx="532" cy="112" r="2"/><circle cx="111" cy="263" r="3.6"/>
+  </g>
+  {stars.map(([x,y,r],i)=><use href="#star" class="twinkle" transform={'translate('+x+' '+y+') scale('+r+')'} color={i%2 ? '#ffdaa7':'#ffdbec'} style={'animation-delay:-'+i*.71+'s'}/>)}
+  <!-- Both wings grow from the shoulder. The far wing sits behind the body. -->
+  <g class="hummer" stroke-linejoin="round">
+    <path fill="#785497" d="M567 201C546 173 552 123 578 81Q586 107 577 135L589 108Q594 140 581 166L591 149Q591 179 567 201Z"/>
+    <path d="M564 181Q560 139 577 91M569 182Q570 159 584 128" stroke="#d5acfc" opacity=".64"/>
+    <path fill="#5e4c93" d="M591 229Q627 253 659 290Q641 290 602 259Q617 285 620 305C600 297 583 261 577 235Z"/>
+    <path fill="url(#plume)" d="M589 227Q632 251 682 257Q661 276 599 251L628 281Q604 276 581 240Z"/>
+    <path fill="url(#breast)" d="M536 196C545 165 573 176 582 199C592 220 608 233 625 249C587 254 552 235 543 210Z"/>
+    <path fill="url(#plume)" d="M533 201C534 173 559 165 575 184C588 201 609 230 632 250Q598 245 576 219Q560 192 533 201Z"/>
+    <path d="M537 198Q552 200 570 214Q566 225 556 228Q542 218 537 198Z" fill="#d95d8a"/>
+    <path d="M543 204l5 6m1-5 6 8m1-4 6 7m-10-1 5 6" stroke="#ffb593" stroke-linecap="round" stroke-width="1.7"/>
+    <path d="M495 247Q509 220 538 194L542 199Q516 218 495 247Z" fill="#f8d3ac"/>
+    <path d="M537 195Q548 185 561 190Q557 202 541 201Z" fill="#302345"/>
+    <path d="M559 193Q565 193 571 198Q564 197 557 196" fill="#fff4dd"/>
+    <circle cx="550" cy="194" r="5.1" fill="#ffe4b2"/><circle cx="550" cy="194" r="3.8" fill="#181128"/><circle cx="551" cy="192.6" r="1.3" fill="white"/>
+    <path fill="url(#wing)" d="M567 208C583 144 648 127 693 76Q688 114 637 153Q662 141 688 117Q684 146 639 170Q662 164 674 154Q663 182 620 192L652 187Q617 222 567 208Z"/>
+    <path d="M573 204Q628 157 672 111M583 204Q630 182 669 141M598 204Q622 198 652 174" stroke="#fff2e0" stroke-width="1.25" opacity=".65"/>
+    <path d="M563 207Q572 180 608 173L596 185L614 182L597 197L609 195Q594 217 563 207" fill="url(#plume)"/>
+    <path d="M570 205Q581 194 592 190M576 207L596 198" stroke="#afdfdf" stroke-linecap="round" opacity=".64"/>
+  </g>
+</svg>

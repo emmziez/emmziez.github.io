@@ -1,0 +1,35 @@
+<svg width="1520" height="970" viewBox="0 0 1520 970" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="s" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#eed8ff"/>
+    <g id="dust" fill="#f4d9fa">
+      <circle cx="15" cy="18" r="1.4"/><circle cx="127" cy="5" r=".8"/><circle cx="206" cy="97" r="1"/>
+      <circle cx="47" cy="127" r=".9"/><circle cx="72" cy="163" r="1.3"/><circle cx="287" cy="128" r="1.4"/>
+      <circle cx="218" cy="209" r=".9"/><circle cx="87" cy="229" r="1"/><circle cx="176" cy="130" r=".65"/>
+      <circle cx="282" cy="42" r="1.3"/><circle cx="249" cy="176" r=".6"/>
+    </g>
+    <g id="stem" stroke="#a987cf" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M-18 882C52 766 13 671 73 584Q100 545 92 513M41 661Q56 619 38 572M29 740Q68 694 86 676M14 805Q2 763-30 728"/>
+      <path d="M92 513C63 483 90 447 107 427Q111 479 92 513ZM38 572C-5 549 16 514 3 482Q48 511 38 572ZM86 676C87 642 113 632 143 616Q130 658 86 676ZM32 700C-14 678 11 624-21 599Q33 616 32 700ZM16 813Q26 762 116 741Q76 803 16 813Z"/>
+      <path d="M92 513Q87 481 102 444M38 572Q32 534 10 497M86 676Q104 648 133 625M32 700Q23 636-15 605M16 813Q44 780 99 750"/>
+    </g>
+  </defs>
+  <g opacity=".49">
+    <use href="#dust" x="4" y="50"/><use href="#dust" transform="translate(680 320) rotate(157)"/>
+    <use href="#dust" x="733" y="47"/><use href="#dust" x="1037" y="10"/><use href="#dust" x="1273" y="74"/>
+    <use href="#dust" x="39" y="348"/><use href="#dust" x="577" y="242"/><use href="#dust" x="682" y="488"/>
+    <use href="#dust" x="1203" y="387"/><use href="#dust" x="10" y="602"/><use href="#dust" x="391" y="713"/>
+    <use href="#dust" x="1060" y="685"/><use href="#dust" x="1342" y="601"/>
+  </g>
+  <g opacity=".61">
+    <use href="#s" transform="translate(97 347) scale(.62)"/>
+    <use href="#s" transform="translate(701 239) scale(.57)"/>
+    <use href="#s" transform="translate(678 263) scale(.31)"/>
+    <use href="#s" transform="translate(727 728) scale(.74)"/>
+    <use href="#s" transform="translate(1485 329) scale(.65)"/>
+  </g>
+  <g opacity=".28">
+    <use href="#stem" transform="translate(-31 2)"/>
+    <use href="#stem" transform="translate(1555 910) rotate(180)"/>
+    <path d="M0 891C278 769 507 918 802 827S1201 616 1520 756M0 918C274 780 528 935 809 840S1213 630 1520 785" stroke="#8964ba" opacity=".55"/>
+  </g>
+</svg>

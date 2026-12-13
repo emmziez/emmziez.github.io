@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro'
+import Photo from './Photo.astro'
+import { home, profile, translate, type Lang } from '../data/profile'
+import { projects, work } from '../data/projects'
+import '../styles/product-showcase.css'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = translate(lang)
+const casePath = (slug: string) => home(lang) + 'proyectos/' + slug + '/'
+const features = [
+  {
+    project: projects.find(p => p.slug === 'cockpit')!,
+    views: ['Chat', t('Asistente', 'Assistant')],
+    initial: 1,
+    copy: t(
+      'Para distinguir a los asistentes de un vistazo, diseñé una ficha donde se eligen el nombre, el color y la forma de los ojos.',
+      'I designed a profile editor with a choice of names, colors and eye shapes so people can tell their assistants apart at a glance.',
+    ),
+  },
+  {
+    project: projects.find(p => p.slug === 'cluster')!,
+    views: [t('Tablero', 'Board'), t('Cronograma', 'Timeline')],
+    initial: 0,
+    copy: t(
+      'Diseñé dos vistas de un mismo proyecto. El tablero muestra quién lleva cada tarea y el cronograma permite detectar entregas que coinciden.',
+      'I designed two views of the same project. The board shows who owns each task, and the timeline makes overlapping deadlines easy to spot.',
+    ),
+  },
+]
+const otherApps = projects.filter(p => !features.some(f => f.project === p))
+---
+<section class="product-showcase" id="apps" aria-labelledby="suite-title">
+  <div class="suite-intro">
+    <div>
+      <span class="tag"><Icon name="spark" size={16}/> {t('Diseño de producto', 'Product design')}</span>
+      <h2 id="suite-title">Cockpit <em>Suite.</em></h2>
+    </div>
+    <p>{t(
+      'Diseño y programo interfaces para estas cinco apps. También preparé los carruseles y videos de lanzamiento en español e inglés.',
+      'I design and build interfaces for these five apps. I also made the launch carousels and videos in Spanish and English.',
+    )}</p>
+  </div>
+  {features.map(({ project: p, views, initial, copy }) => (
+    <article class="suite-feature reveal" style={'--accent:' + p.color}>
+      <div class="suite-copy">
+        <img src={'/icons/' + p.name + '.webp'} width="230" height="145" loading="lazy" alt="" />
+        <span class="tag">{p.category[lang]}</span>
+        <h3>{p.name}</h3>
+        <p>{copy}</p>
+      </div>
+      <div class="suite-demo">
+        <div class="suite-switch" role="group" aria-label={t('Vistas de ', 'Screens in ') + p.name}>
+          {views.map((name, i) => (
+            <label>
+              <input type="radio" name={p.slug + '-view'} value={p.shots[i].file} checked={i === initial}/>
+              {name}
+            </label>
+          ))}
+        </div>
+        <div class="suite-stage">
+          {p.shots.map(s => (
+            <Photo lang={lang} group={p.slug} src={work(lang, s.file + '.webp')} alt={p.name + ' · ' + s.label[lang]}/>
+          ))}
+        </div>
+      </div>
+      <div class="actions suite-actions">
+        <a class="btn secondary" href={casePath(p.slug)} aria-label={t('Ver caso de estudio de ', 'View case study for ') + p.name}>
+          {t('Ver caso de estudio', 'View case study')} <Icon name="arrow" size={18}/>
+        </a>
+        {p.slug === 'cockpit' && (
+          <a class="inline-link" href={profile.repository}><Icon name="github" size={18}/> GitHub <Icon name="up" size={15}/></a>
+        )}
+      </div>
+    </article>
+  ))}
+  <div class="suite-more">
+    {otherApps.map(p => (
+      <article class="reveal" style={'--accent:' + p.color}>
+        <div class:list={['suite-preview', { 'suite-phones': p.slug !== 'obliterate' }]}>
+          {p.shots.slice(0, p.slug === 'tess' ? 2 : 1).map(s => (
+            <Photo lang={lang} group={p.slug} src={work(lang, s.file + '.webp')} alt={p.name + ' · ' + s.label[lang]}/>
+          ))}
+        </div>
+        <a class="project-link" href={casePath(p.slug)}>
+          <h3>{p.name} <Icon name="up" size={20}/></h3>
+          <p>{p.summary[lang]}</p>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

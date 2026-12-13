@@ -1,0 +1,190 @@
+---
+import Icon from './Icon.astro'
+import { translate, type Lang } from '../data/profile'
+import { campaigns } from '../data/archive'
+import Photo from './Photo.astro'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = translate(lang)
+const base = '/work/signal/reels/'
+const reels = [
+  {
+    id: 'hibachi',
+    brand: 'Hibachi OMG!',
+    title: t('Eventos privados', 'Private Events'),
+    seconds: 10.283,
+    description: t(
+      'Una llama se eleva sobre la plancha. El chef cocina arroz y una invitada graba el espectáculo. Los rótulos dicen «Solo tu gente», «Un show en vivo en tu patio» y «Recuerdos para toda la noche». Los invitados se ríen mientras el chef saltea las verduras. El anuncio termina con «No le des tantas vueltas a tu próxima fiesta» y «¡Reserva tu fecha hoy!». Aparecen hibachiomg.com y el 929-588-3331.',
+      'A flame rises from the griddle. The chef cooks rice as a guest films the show. The text reads “Just your crew,” “Live backyard show” and “Memories all night.” The guests laugh as the chef tosses vegetables. The ad closes with “Don’t overthink your next party” and “Book your date today!” The final screen shows hibachiomg.com and 929-588-3331.',
+    ),
+  },
+  {
+    id: 'yummy',
+    brand: 'Yummy Bowl',
+    title: t('Promoción de locales', 'Location Campaign'),
+    seconds: 16.533,
+    description: t(
+      'Cae un hilo de salsa de un cucharón a un recipiente pequeño. Se lee «Tu bowl, tus reglas». Dos espátulas mezclan fideos, brócoli y carne en la plancha mientras aparecen «Tú eliges» y «Nosotros lo salteamos». Un bowl con los ingredientes da paso al plato servido y al anuncio «Próximamente» con la dirección eatyummybowl.com.',
+      'Sauce pours from a ladle into a small cup under the words “Your bowl, your rules.” Two spatulas toss noodles, broccoli and meat on the griddle as “You pick it” and “We sizzle it” appear. A bowl of ingredients gives way to the finished meal and the words “Coming soon” above eatyummybowl.com.',
+    ),
+  },
+]
+---
+
+<section id="reels" aria-labelledby="reels-title">
+  <div class="reel-copy">
+    <span class="tag"><Icon name="spark" size={16}/> Signal Interactive · Video</span>
+    <h2 id="reels-title">{t('En', 'In')} <em>{t('movimiento.', 'motion.')}</em></h2>
+    <p>{t(
+      'Para Hibachi OMG! alterné tomas del chef en la plancha con las risas de los invitados. Cerré el anuncio con un llamado a reservar una fecha.',
+      'For Hibachi OMG!, I cut between the griddle and the guests’ reactions before inviting viewers to book a date.',
+    )}</p>
+    <p>{t(
+      'Para anunciar la apertura de Yummy Bowl, seguí un pedido desde la primera cucharada de salsa hasta el plato servido.',
+      'For the Yummy Bowl opening, I followed an order from the first ladle of sauce to the finished dish.',
+    )}</p>
+  </div>
+  {reels.map(({id, brand, title, seconds, description}) => (
+    <figure class="reel" data-client={id}>
+      <video
+        width="720" height="1280" controls playsinline muted preload="none"
+        poster={base + id + '.jpg'} src={base + id + '.mp4'}
+        aria-labelledby={id + '-title'} aria-describedby={id + '-description'}
+      >
+        {[lang, lang === 'es' ? 'en' : 'es'].map(code => (
+          <track kind="captions" src={base + id + '.' + code + '.vtt'} srclang={code}
+            label={code === 'es' ? 'Español' : 'English'}/>
+        ))}
+        <a href={base + id + '.mp4'}>{t('Ver video de ', 'Watch the video for ') + brand}</a>
+      </video>
+      <div class="related">
+        {campaigns.find(c=>c.id===id)!.items.map((item,i)=>
+          <Photo {lang} src={'/work/'+item.path} group={'reel-'+id} alt={item.name[lang]} index={i+1} zoom={false}/>)}
+      </div>
+      <figcaption>
+        <div class="credits">
+          <h3 id={id + '-title'}>{brand}<span>{title}</span></h3>
+          <time datetime={'PT' + seconds + 'S'}>0:{Math.floor(seconds)}</time>
+        </div>
+        <details>
+          <summary>{t('Descripción del video', 'Video description')}</summary>
+          <p id={id + '-description'}>{t('Video sin sonido. ', 'Silent video. ')}{description}</p>
+        </details>
+      </figcaption>
+    </figure>
+  ))}
+</section>
+
+<script>
+  const players = document.querySelectorAll<HTMLVideoElement>('#reels video')
+  players.forEach(player => {
+    player.addEventListener('play', () => {
+      for (const other of players) {
+        if (player !== other && !other.paused) other.pause()
+      }
+    })
+  })
+</script>
+
+<style>
+  #reels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 36px 2.6%;
+    margin-top: clamp(72px, 9vw, 136px);
+    padding-top: clamp(48px, 6.5vw, 94px);
+    border-top: var(--line);
+  }
+  .reel-copy {
+    padding-top: clamp(38px, 7vw, 100px);
+  }
+  h2 em {
+    display: block;
+    margin-left: 0;
+  }
+  .reel-copy p {
+    max-width: 33ch;
+    margin-top: 22px;
+  }
+  .reel-copy p + p {
+    margin-top: 14px;
+  }
+  .reel {
+    min-width: 0;
+  }
+  .related {display:flex;gap:8px;margin-top:12px}
+  .related :global(.photo) {width:calc((100% - 16px) / 3);aspect-ratio:4/5;border-radius:6px}
+  .related :global(.photo:hover) {transform:translateY(-3px)}
+  video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: clamp(16px, 2vw, 26px);
+    background: var(--panel);
+    box-shadow: 0 0 0 1px #ffffff24, 0 15px 46px #05021557;
+  }
+  .credits {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  h3 {
+    font-size: var(--client-title);
+  }
+  h3 span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    letter-spacing: normal;
+    font: 500 .96rem/1.45 'DM Sans', sans-serif;
+  }
+  time {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--green);
+  }
+  summary {
+    width: fit-content;
+    padding: 12px 0;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--berry);
+  }
+  summary:hover {
+    color: var(--ink);
+  }
+  details p {
+    font-size: .95rem;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 930px) {
+    #reels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 4%;
+    }
+    .reel-copy {
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+    h2 em {
+      display: inline;
+    }
+    .reel-copy p {
+      max-width: 58ch;
+    }
+  }
+  @media (max-width: 590px) {
+    #reels {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 26px;
+    }
+    .reel {
+      width: min(100%, 370px);
+      justify-self: center;
+    }
+  }
+</style>

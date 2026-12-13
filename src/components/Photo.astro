@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro'
+import type {Lang} from '../data/profile'
+interface Props {src:string; thumb?:string; alt:string; lang:Lang; group?:string; eager?:boolean; zoom?:boolean; index?:number}
+const {src,thumb,alt,lang,group='work',eager=false,zoom=true,index}=Astro.props
+---
+<a class="photo" href={src} data-group={group} aria-label={(lang==='es'?'Ampliar · ':'Enlarge · ')+alt+(index ? ' · '+index : '')}>
+  <img src={thumb || src} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/>
+  {zoom && <span class="lens"><Icon name="zoom" size={19}/></span>}
+</a>

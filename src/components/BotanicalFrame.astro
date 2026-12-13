@@ -1,0 +1,129 @@
+---
+// Each branch starts at the base of the portrait. Leaf coordinates mark the nodes.
+const leaves = [
+  [169,510,-64,1.1,0], [140,463,-77,.8,2], [122,421,-43,1.05,1],
+  [121,417,17,1.08,3], [116,364,-29,.9,0], [111,336,27,.8,2],
+  [175,469,-13,1.25,0], [189,479,18,.81,1], [208,525,28,.85,2],
+  [562,500,53,1.35,1], [599,450,22,1.16,0], [625,413,52,.82,3],
+  [629,386,-9,.8,2], [582,468,-13,.87,1], [646,494,31,.72,0],
+  [549,551,80,1.2,0], [575,541,57,1.28,2], [527,549,14,.99,3],
+  [233,564,-96,1.36,1], [278,590,-80,1.44,0], [280,590,-111,1.1,2],
+  [328,606,-138,.89,1], [331,603,-59,1.12,0], [325,610,-28,1,2],
+  [376,613,33,.93,1], [380,607,72,1.2,0], [437,604,111,1.08,3],
+  [461,601,87,1.39,1], [485,586,72,1.51,2], [490,582,46,1.28,0],
+  [255,548,-19,.77,3], [466,580,-15,1,0], [395,611,-111,.96,0], [376,612,-72,.85,1],
+]
+const ink = ['#497481','#484177','#7761a7','#a6608a']
+// Anchor every filament to the same curved column as the style.
+const anthers = Array.from({ length: 10 }, (_, i) => {
+  const t = .9 - i * .048
+  const x = -1 - 12*t - 33*t*t
+  const y = 1 - 50*t - 5*t*t
+  const side = i % 2 ? -1 : 1
+  const dx = -12 - 66*t, dy = -50 - 10*t
+  const len = Math.hypot(dx, dy)
+  return [x, y, x - side*dy/len*6 - 3, y + side*dx/len*6 - 3].map(n => +n.toFixed(2))
+})
+const rays = [0,92,182,271,47,135,228,314]
+---
+<svg class="flowers" viewBox="0 0 720 700" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="leafShade" x1=".18" y1="1" x2=".7" y2="0">
+      <stop stop-color="#191332" stop-opacity=".83"/><stop offset=".54" stop-color="#352253" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffe3eb" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="hibiscus" x1=".38" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffccad"/><stop offset=".25" stop-color="#ff9d9c"/>
+      <stop offset=".64" stop-color="#e55a83"/><stop offset=".91" stop-color="#942963"/><stop offset="1" stop-color="#601e55"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".03" y1=".21" x2=".85" y2=".7">
+      <stop stop-color="#942359" stop-opacity=".52"/><stop offset=".56" stop-color="#ff7b8c" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#fff0c7" stop-opacity=".36"/>
+    </linearGradient>
+    <linearGradient id="rayLight" x1=".2" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffe7d9" stop-opacity=".61"/><stop offset=".52" stop-color="#efa4da" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#4e1958" stop-opacity=".83"/>
+    </linearGradient>
+    <g id="leaf">
+      <path id="blade" d="M0 0C-34-38-2-71 25-98C19-58 41-32 0 0Z" fill="currentColor"/>
+      <path d="M0 0C17-48 1-56 25-98C19-58 41-32 0 0Z" fill="#f6bdee" opacity=".17"/>
+      <path d="M0 0C-34-38-2-71 25-98C19-58 41-32 0 0Z" fill="url(#leafShade)"/>
+      <path d="M0 0C17-48 1-56 25-98M6-22Q9-28 18-33M8-37Q3-45 2-55M11-55Q13-60 19-66" stroke="#ffe4dc" stroke-width="1.1" opacity=".46"/>
+    </g>
+    <g id="pink-petal">
+      <path d="M-2 3C-14-7-44-19-41-43Q-46-59-32-65Q-29-78-14-77Q-5-90 10-80Q26-86 35-71Q49-69 46-50C41-23 20-9-2 3Z" fill="url(#hibiscus)" stroke="#a83a64" stroke-opacity=".32" stroke-width=".9"/>
+      <path d="M-2 3Q28-26 21-61Q49-74 46-50C41-23 20-9-2 3Z" fill="url(#fold)"/>
+      <path d="M0 0Q-27-27-32-58Q-27-38 0 0M0 0Q-3-44-15-70Q-3-52 0 0M0 0Q10-19 9-71Q15-35 0 0M0 0Q29-26 36-49Q29-22 0 0" fill="#a12256" opacity=".58"/>
+      <path d="M-32-64Q-27-76-16-74M-13-77Q-5-85 7-78M12-77Q27-81 32-69" stroke="#ffdbb8" opacity=".8" stroke-width="1.6"/>
+    </g>
+    <g id="corolla">
+      <use href="#pink-petal" transform="rotate(4) scale(1.02 .85)"/>
+      <use href="#pink-petal" transform="rotate(79) scale(1.02 .98)"/>
+      <use href="#pink-petal" transform="rotate(-67) scale(.98 1.08)"/>
+      <use href="#pink-petal" transform="rotate(148) scale(1.02 .88)"/>
+      <use href="#pink-petal" transform="rotate(218) scale(.93 .9)"/>
+      <ellipse rx="12" ry="10" fill="#792051"/>
+      <g transform="rotate(-8) scale(1.14)">
+      <path d="M3 5Q-2-25-47-55Q-8-20-4 5" fill="#ffb56f"/>
+      <path d="M-1 1Q-7-24-46-54" stroke="#ffe4a6" stroke-width="1.6"/>
+      {anthers.map(([sx,sy,x,y])=><g>
+        <path d={'M'+sx+' '+sy+' L'+x+' '+y} stroke="#ffd17f" stroke-width="1.4"/>
+        <ellipse cx={x} cy={y} rx="2.7" ry="2" fill="#ffe69a"/>
+      </g>)}
+      <path d="M-46-54L-56-58M-46-54L-48-63M-46-54L-53-62" stroke="#ffa977" stroke-width="2"/>
+      <g fill="#fd786e" stroke="#ffe0ac" stroke-width="1">
+        <circle cx="-56" cy="-58" r="3.1"/><circle cx="-48" cy="-63" r="3.1"/><circle cx="-53" cy="-62" r="3.2"/>
+      </g>
+      </g>
+    </g>
+    <g id="cosmos">
+      {rays.map((angle,i)=><g transform={'rotate('+angle+') scale('+(i%3===1?'.94 1.05':i%3===2?'1.08 .91':'1 1')+')'}>
+        <path d="M-2 1C-20-18-29-46-14-52Q-10-57-5-53Q1-60 7-54Q17-56 19-47Q28-36 2 1Z" fill="currentColor"/>
+        <path d="M-2 1C-20-18-29-46-14-52Q-10-57-5-53Q1-60 7-54Q17-56 19-47Q28-36 2 1Z" fill="url(#rayLight)"/>
+        <path d="M-1-7Q-8-17-11-37M0-5Q-3-24 0-46M1-6Q9-25 12-40" stroke="#733e80" stroke-width="1" opacity=".4"/>
+      </g>)}
+      <circle r="12" fill="#692557"/>
+      {Array.from({length:13},(_,i)=><ellipse rx="2" ry="3.25" cy="-10" transform={'rotate('+i*360/13+')'} fill={i%2?'#ffbb6b':'#ffe2a1'}/>)}
+      <circle r="6.2" fill="#e68c42"/>
+      <path d="M-3-2L-2-3M1-1L3-2M-2 3H0" stroke="#ffe096" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0C-27-7-22-34-5-51C18-42 29-12 0 0Z" fill="url(#hibiscus)"/>
+      <path d="M-5-50Q11-22-8-2Q5-20-5-50" fill="#ae2f67"/>
+      <path d="M0 6Q-19 1-22-23L-5-5L-3-22L3-5L20-24Q17-2 0 6" fill="#55818c"/>
+    </g>
+    <g id="spray" stroke="#f4bf9f" stroke-linecap="round" stroke-width="1.8">
+      <path d="M0 0Q5-55 32-82M6-37Q-3-47-5-63M10-49Q25-49 39-60M19-65Q19-78 14-91"/>
+      <g fill="#ffcc96" stroke="none">
+        <ellipse cx="35" cy="-86" rx="4" ry="7" transform="rotate(39 35 -86)"/>
+        <ellipse cx="-6" cy="-66" rx="3.4" ry="6" transform="rotate(-19 -6 -66)"/>
+        <ellipse cx="43" cy="-62" rx="3.7" ry="6" transform="rotate(61 43 -62)"/>
+        <circle cx="13" cy="-93" r="4"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M148 484Q340 671 589 469C564 563 482 620 372 625C272 626 177 575 148 484Z" fill="#252041"/>
+  <g stroke="#646194" stroke-width="3.5" stroke-linecap="round">
+    <path d="M374 614C255 608 121 524 121 417Q112 337 139 286M220 532Q173 489 173 397"/>
+    <path d="M339 614C486 627 625 497 629 386Q627 362 645 339M540 557Q651 532 662 455"/>
+    <path d="M360 613Q251 605 140 549M362 612Q456 622 588 564M493 585Q508 542 486 494"/>
+  </g>
+  {leaves.map(([x,y,a,size,c])=><use href="#leaf" color={ink[c]} transform={'translate('+x+' '+y+') rotate('+a+') scale('+size+')'}/>)}
+  <use href="#bud" transform="translate(139 286) rotate(28) scale(.7)"/>
+  <use href="#bud" transform="translate(645 339) rotate(37) scale(.89)"/>
+  <use href="#bud" transform="translate(485 494) rotate(-26) scale(.67)"/>
+  <use href="#spray" transform="translate(130 439) rotate(-52) scale(1.02)"/>
+  <use href="#spray" transform="translate(174 544) rotate(-90) scale(1.24)"/>
+  <use href="#spray" transform="translate(606 468) rotate(21)"/>
+  <use href="#spray" transform="translate(362 602) rotate(-41) scale(.79)"/>
+  <use href="#spray" transform="translate(544 585) rotate(61) scale(1.04)"/>
+  <use href="#cosmos" transform="translate(105 421) rotate(-16) scale(.85 .71)" color="#d896ec"/>
+  <use href="#cosmos" transform="translate(648 503) rotate(26) scale(.56 .44)" color="#ffb69b"/>
+  <use href="#corolla" transform="translate(568 465) rotate(12) scale(1.05 .99)"/>
+  <use href="#cosmos" transform="translate(212 562) rotate(18) scale(1.02 .95)" color="#ac94fc"/>
+  <use href="#cosmos" transform="translate(278 591) rotate(-9) scale(.57 .52)" color="#ffab90"/>
+  <use href="#cosmos" transform="translate(474 573) rotate(-23) scale(.86 .74)" color="#b297ff"/>
+  <use href="#star" color="#ffe4a9" transform="translate(244 459) scale(10)"/>
+  <use href="#star" color="#ffdfae" transform="translate(259 441) scale(5)"/>
+  <use href="#star" color="#ffe0ba" transform="translate(435 521) scale(8)"/>
+</svg>

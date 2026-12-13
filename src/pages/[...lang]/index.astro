@@ -1,0 +1,71 @@
+---
+import Layout from '../../components/Layout.astro'
+import Studio from '../../components/Studio.astro'
+import SocialShowcase from '../../components/SocialShowcase.astro'
+import EmailShowcase from '../../components/EmailShowcase.astro'
+import SignalReels from '../../components/SignalReels.astro'
+import Identities from '../../components/Identities.astro'
+import ProductShowcase from '../../components/ProductShowcase.astro'
+import Icon from '../../components/Icon.astro'
+import { campaigns } from '../../data/archive'
+import { paths } from '../../data/routes'
+import { home,translate,profile,tools,type Lang } from '../../data/profile'
+import '../../styles/home.css'
+export const getStaticPaths=paths
+interface Props {lang:Lang}
+const {lang}=Astro.props
+const t=translate(lang), base=home(lang)
+const copy=t('Copiar correo','Copy email')
+---
+<Layout lang={lang} title={profile.title[lang]}>
+  <Studio lang={lang}/>
+  <section class="wrap portfolio" id="proyectos" data-spy>
+    <SocialShowcase lang={lang}/>
+    <EmailShowcase lang={lang}/>
+    <SignalReels lang={lang}/>
+    <Identities lang={lang}/>
+    <ProductShowcase lang={lang}/>
+  </section>
+  <section class="archive-preview wrap reveal" id="archivo" data-spy>
+    <div><span class="tag"><Icon name="spark" size={16}/>{t('Diseño gráfico','Graphic design')}</span>
+      <h2>{t('Archivo','Visual')} <em>{t('visual.','archive.')}</em></h2>
+      <p>{t('Explora las campañas, identidades, menús e interfaces por cliente.', 'Explore campaigns, brand identities, menus and interfaces by client.')}</p>
+      <a class="btn secondary" href={base+'archivo/'}>{t('Explorar archivo','Explore archive')} <Icon name="arrow" size={18}/></a>
+    </div>
+    <a class="collage" href={base+'archivo/'} aria-label={t('Abrir archivo visual','Open visual archive')}>
+      {campaigns.find(group=>group.id==='yokai')!.items.map(item=><img src={'/work/'+item.path} loading="lazy" alt=""/>)}
+    </a>
+  </section>
+  <section class="wrap story" id="sobre-mi" data-spy>
+    <div class="portrait reveal">
+      <div><img src="/art/emelie.webp" alt={t('Retrato de Emelie Rowland','Portrait of Emelie Rowland')} width="1263" height="1245" loading="lazy"/></div>
+      <Icon name="spark" size={56}/>
+    </div>
+    <div>
+      <span class="tag"><Icon name="spark" size={16}/> {t('Sobre mí','About me')}</span>
+      <h2>{t('Del dibujo','From sketch')} <em>{t('al código.','to code.')}</em></h2>
+      {profile.about.map(txt=><p>{txt[lang]}</p>)}
+      <a class="inline-link" href={base+'cv/'}>{t('Ver mi currículum','View my résumé')} <Icon name="arrow"/></a>
+    </div>
+  </section>
+  <section class="wrap methods" id="proceso">
+    <span class="tag"><Icon name="spark" size={16}/> {t('Proceso','Process')}</span>
+    <h2>{t('Cómo','How I')} <em>{t('trabajo.','work.')}</em></h2>
+    <div class="steps">
+      <p>{t('Para diseñar un menú, reviso primero la tipografía a tamaño real. Compruebo que sea fácil relacionar cada plato con su precio y reviso qué cambia de un local a otro.', 'When I design a menu, I start with what a diner needs to find. I arrange the dishes and prices, check the type at actual size and review the differences between locations.')}</p>
+      <p>{t('En Tess, el reto era seleccionar una mesa con una mano en pleno turno. Amplié la zona táctil de cada mesa sin cambiar el tamaño del plano.', 'In Tess, servers needed to select a table with one hand during a busy shift. I made each table easier to tap without enlarging the floor plan.')}</p>
+    </div>
+    <h3 id="herramientas">{t('Disciplinas y herramientas','Skills and tools')}</h3>
+    <dl>{tools.map(([label,text])=><div><dt>{label[lang]}</dt><dd>{text[lang]}</dd></div>)}</dl>
+  </section>
+  <section id="contacto" class="outro" data-spy>
+    <div class="wrap">
+      <span class="tag"><Icon name="spark" size={17}/> {profile.status[lang]}</span>
+      <h2>{t('¿Tienes un','Have a project')} <em>{t('proyecto?','in mind?')}</em></h2>
+      <div class="actions">
+        <a class="btn primary" href={'mailto:'+profile.contact}><Icon name="mail"/><span id="email">{profile.contact}</span></a>
+        <button class="btn secondary" data-copy={profile.contact} data-label={copy} data-copied={t('Correo copiado','Email copied')} data-fallback={t('Seleccionado, usa Ctrl/Cmd+C','Selected, press Ctrl/Cmd+C')}><Icon name="copy"/><Icon name="check"/><span aria-live="polite">{copy}</span></button>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,127 @@
+---
+import { campaigns } from '../data/archive'
+import { home, translate, type Lang } from '../data/profile'
+import ClientBundle from './ClientBundle.astro'
+import Icon from './Icon.astro'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = translate(lang)
+const jumps = [
+  ['email-marketing', 'Email marketing'],
+  ['reels', 'Reels'],
+  ['identidad', t('Identidad de marca', 'Brand identity')],
+  ['apps', t('Interfaces', 'Product design')],
+]
+---
+<div class="work-index">
+  <span class="tag"><Icon name="spark" size={16}/> Signal Interactive</span>
+  <nav aria-label={t('Más proyectos', 'More projects')}>
+    {jumps.map(([id, label]) => <a href={'#' + id}>{label} <Icon name="down" size={14}/></a>)}
+  </nav>
+</div>
+<section class="social-show" aria-labelledby="social-heading">
+  <div class="social-heading">
+    <h2 id="social-heading">{t('Diseño para', 'Social media')} <em>{t('redes.', 'design.')}</em></h2>
+    <div class="pager" hidden>
+      <span aria-live="polite" aria-atomic="true"></span>
+      <button class="round" aria-controls="post-list" aria-label={t('Clientes anteriores','Previous clients')}><Icon name="left"/></button>
+      <button class="round" aria-controls="post-list" aria-label={t('Clientes siguientes','Next clients')}><Icon name="right"/></button>
+    </div>
+  </div>
+  <p>{t(
+    'Diseñé las líneas gráficas que hoy usan Blindside, Smokey Mountain, NŌŌ y Triple B Outdoors. Cada marca conservó su logotipo. También renové las gráficas de WFF, The BOW Collective, Yokai Ramen Bistro, Poke Bros y Poke Sis.',
+    'I developed the visual direction for Blindside, Smokey Mountain, NŌŌ and Triple B Outdoors using their existing logos. I also refreshed the social graphics for WFF, The BOW Collective, Yokai Ramen Bistro, Poke Bros and Poke Sis.',
+  )}</p>
+  <div id="post-list">
+    {campaigns.map(group => <ClientBundle {lang} {group}/>)}
+  </div>
+  <div class="social-foot">
+    <div class="progress" aria-hidden="true"><div></div></div>
+    <a class="inline-link" href={home(lang)+'archivo/?f=signal'}>
+      {t('Ver las '+campaigns.length+' series', 'View all '+campaigns.length+' series')} <Icon name="arrow" size={18}/>
+    </a>
+  </div>
+</section>
+<script>
+  const rail = document.querySelector<HTMLElement>('#post-list')!
+  const cards = Array.from(rail.querySelectorAll<HTMLElement>('.bundle'))
+  const pager = document.querySelector<HTMLElement>('.social-show .pager')!
+  const count = pager.querySelector('span')!
+  const [prev, next] = pager.querySelectorAll('button')
+  const marker = document.querySelector<HTMLElement>('.social-show .progress div')!
+  function measure() {
+    const stride = cards[2].offsetLeft - cards[0].offsetLeft
+    const visible = rail.clientWidth > stride * 1.5 ? 2 : 1
+    const end = cards.length / 2 - visible
+    const start = Math.min(end, Math.max(0, Math.round(rail.scrollLeft / stride)))
+    return { start, end, visible, stride }
+  }
+  function refresh() {
+    const { start, visible } = measure()
+    const from = start * 2 + 1
+    const to = (start + visible) * 2
+    const label = document.documentElement.lang === 'es'
+      ? from + ' a ' + to + ' de ' + cards.length
+      : from + ' to ' + to + ' of ' + cards.length
+    if (count.textContent !== label) count.textContent = label
+    marker.style.width = (visible * 200 / cards.length) + '%'
+    marker.style.transform = 'translateX(' + (start / visible * 100) + '%)'
+  }
+  function move(direction: number) {
+    const { start, end, visible, stride } = measure()
+    const target = direction < 0 && start === 0 ? end : direction > 0 && start === end ? 0 :
+      Math.min(end,Math.max(0, start + direction * visible))
+    rail.scrollTo({ left: target * stride, behavior: 'instant' })
+    refresh()
+  }
+  pager.hidden = false
+  prev.onclick = () => move(-1)
+  next.onclick = () => move(1)
+  rail.addEventListener('scroll', refresh, {passive: true})
+  new ResizeObserver(refresh).observe(rail)
+  refresh()
+</script>
+<style>
+.work-index, .social-heading, .social-foot, nav, nav a, .pager {display:flex;align-items:center}
+.work-index, .social-heading, .social-foot {justify-content:space-between;gap:18px}
+.work-index {flex-wrap:wrap;gap:8px 20px}
+.work-index .tag {margin:0}
+nav {gap:clamp(14px,2vw,32px);flex-wrap:wrap}
+nav a {padding:10px 0;gap:6px;font-size:.93rem;font-weight:600}
+nav a:hover, nav :global(.icon) {color:var(--berry)}
+.social-heading {margin:20px 0;flex-wrap:wrap}
+.social-show p {max-width:83ch;margin-bottom:32px}
+.pager {gap:9px}
+.pager span {font-variant-numeric:tabular-nums;color:var(--muted);font-weight:550;font-size:.9rem;margin-right:8px}
+.pager button {width:44px;height:44px}
+.pager button:hover {background:var(--berry);color:var(--paper)}
+#post-list {
+  --gap:clamp(18px,2.5vw,32px);
+  display:grid;grid-auto-flow:column;grid-template-rows:auto auto;
+  grid-auto-columns:calc((100% - var(--gap)) / 2);
+  gap:34px var(--gap);position:relative;
+  overflow-x:auto;overscroll-behavior-inline:contain;
+  scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;
+}
+#post-list::-webkit-scrollbar {display:none}
+#post-list :global(.bundle) {scroll-snap-align:start}
+#post-list :global(.bundle button:focus-visible) {outline-offset:0}
+.social-foot {margin-top:30px;gap:24px}
+.social-foot a {flex:none;padding:8px 0}
+.progress {background:#e0ceff2e;flex:1;height:2px}
+.progress div {height:100%;background:var(--berry);transition:transform .2s}
+@media(max-width:760px){
+  #post-list {grid-auto-columns:100%;row-gap:24px}
+  .social-show {display:flex;flex-direction:column}
+  .social-heading {display:contents}
+  .social-heading h2 {margin:20px 0 12px}
+  .social-show p {order:1;margin:0 0 15px;font-size:.96rem}
+  .pager {order:2;margin-bottom:16px}
+  .pager span {margin-right:auto}
+  #post-list {order:3}
+  .social-foot {order:4;margin-top:18px;gap:16px}
+  nav {gap:0 16px}
+  nav a {font-size:.85rem;gap:3px}
+}
+</style>

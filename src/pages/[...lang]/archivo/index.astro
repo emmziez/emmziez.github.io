@@ -1,0 +1,65 @@
+---
+import Layout from '../../../components/Layout.astro'
+import ClientBundle from '../../../components/ClientBundle.astro'
+import Icon from '../../../components/Icon.astro'
+import { paths } from '../../../data/routes'
+import { translate,home,type Lang } from '../../../data/profile'
+import { groups,categories } from '../../../data/archive'
+export const getStaticPaths=paths
+interface Props {lang:Lang}
+const {lang}=Astro.props
+const t=translate(lang)
+const title=t('Archivo por cliente','Client archive')
+const description=t('Campañas, identidades de marca, menús e interfaces por cliente.','Social and email campaigns, brand identities, menus and UI by client.')
+---
+<Layout lang={lang} title={title} section="archivo" description={description}>
+  <div class="wrap collection">
+    <span class="tag"><Icon name="spark" size={16}/> {t('Archivo visual','Visual archive')}</span>
+    <h1>{t('Por','By')} <em>{t('cliente.','client.')}</em></h1>
+    <div class="pill-row" role="group" aria-label={t('Filtrar por disciplina','Filter by discipline')}>
+      <button data-filter="all" aria-pressed="true">{t('Todo','All')}</button>
+      {Object.entries(categories).map(([key,name])=><button data-filter={key} aria-pressed="false">{name[lang]}</button>)}
+    </div>
+    <p id="counter" aria-live="polite">{groups.length} {t('clientes','clients')}</p>
+    <div class="gallery">
+      {groups.map((group,i)=><ClientBundle {lang} {group} eager={i<2}/>)}
+    </div>
+    <a class="inline-link" href={home(lang)+'#proyectos'}><Icon name="left" size={16}/>{t('Volver a proyectos','Back to projects')}</a>
+  </div>
+</Layout>
+<script>
+  const filters=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'))
+  const clients=document.querySelectorAll<HTMLElement>('.gallery [data-client]')
+  const counter=document.querySelector('#counter')!
+  function render(){
+    const params=new URLSearchParams(location.search)
+    const filter=filters.find(el=>el.dataset.filter===params.get('f'))?.dataset.filter || 'all'
+    let n=0
+    filters.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.filter===filter)))
+    clients.forEach(el=>{
+      el.hidden=filter!=='all' && !el.dataset.category!.split(' ').includes(filter)
+      if(!el.hidden)n++
+    })
+    const es=document.documentElement.lang==='es'
+    document.querySelector('.gallery')!.classList.toggle('single',n===1)
+    counter.textContent=n + (es ? ' cliente' : ' client') + (n===1 ? '' : 's')
+    document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a=>a.search=location.search)
+  }
+  filters.forEach(el=>el.onclick=()=>{
+    const url=new URL(location.href)
+    if(el.dataset.filter==='all')url.searchParams.delete('f')
+    else url.searchParams.set('f',el.dataset.filter!)
+    if(location.href!==url.href)history.pushState(null,'',url)
+    render()
+  })
+  window.addEventListener('popstate',render)
+  render()
+</script>
+<style>
+.collection{padding:clamp(140px,12vw,190px) 0 100px}
+.pill-row{flex-wrap:wrap}
+#counter{color:var(--muted);font-size:.94rem;margin:28px 0 14px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px clamp(20px,2.5vw,34px);margin-bottom:76px}
+.gallery.single {grid-template-columns:minmax(0,800px)}
+@media(max-width:760px){.gallery{grid-template-columns:minmax(0,1fr);gap:32px}.collection{padding-top:120px}}
+</style>

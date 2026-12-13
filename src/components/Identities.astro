@@ -1,0 +1,106 @@
+---
+import { home, translate, type Lang } from '../data/profile'
+import { aset, buco } from '../data/archive'
+import Photo from './Photo.astro'
+import Icon from './Icon.astro'
+interface Props { lang: Lang }
+const {lang} = Astro.props
+const t = translate(lang)
+const [cover, mark, contrast, palette, apparel] = aset
+---
+<section id="identidad" aria-labelledby="identity-title">
+  <div class="identity-head">
+    <div>
+      <span class="tag"><Icon name="spark" size={16}/>Signal Interactive · {t('Identidad de marca','Brand identity')}</span>
+      <h2 id="identity-title">ASET <em>Partners.</em></h2>
+    </div>
+    <p>{t(
+      'Diseñé el logotipo de ASET Partners. En la A uní la silueta de una montaña con las curvas de ODRG, su empresa matriz. En el manual mostré cómo funciona el símbolo solo en una gorra y el logo completo en un polo.',
+      'I designed the ASET Partners logo. The A combines a mountain silhouette with the curves from the logo of ODRG, its parent company. The guide shows the symbol on a cap and the full logo on a polo shirt.',
+    )}</p>
+  </div>
+  <div class="brand-study reveal">
+    <div class="applications">
+      <div class="signature-detail">
+        <Photo lang={lang} group="aset" src={'/work/'+mark.path} alt={mark.name[lang]} index={1}/>
+      </div>
+      <a class="photo apparel" data-group="aset" href={'/work/'+apparel.path} aria-label={t('Ampliar · ', 'Enlarge · ')+apparel.name[lang]+' · 2'}>
+        <span><img src={'/work/'+apparel.path} alt={apparel.name[lang]} loading="lazy"/></span>
+        <span><img src={'/work/'+apparel.path} alt="" loading="lazy"/></span>
+        <span class="lens"><Icon name="zoom" size={19}/></span>
+      </a>
+    </div>
+    <div class="manual">
+      {[cover,contrast,palette].map((item,i)=>(
+        <Photo lang={lang} group="aset" src={'/work/'+item.path} alt={item.name[lang]} index={i+3}/>
+      ))}
+    </div>
+  </div>
+  <div class="identity-foot">
+    <p>{t('Manual de marca y aplicaciones', 'Brand guide and applications')}</p>
+    <a href={home(lang)+'archivo/?f=branding'} class="inline-link">{t('Ver identidades','View brand identities')} <Icon name="arrow" size={18}/></a>
+  </div>
+  <div class="identity-head buco" id="buco">
+    <div>
+      <span class="tag"><Icon name="spark" size={16}/>{t('Identidad e interfaz','Brand identity and UI')}</span>
+      <h3>Buco<em>.</em></h3>
+    </div>
+    <p>{t(
+      'Usé el naranja de Buco como fondo de la pantalla de acceso. En la guía de restaurantes, ese mismo color marca dónde tocar para buscar, guardar favoritos o volver al inicio.',
+      'I used Buco’s orange as the backdrop for sign-in. In the restaurant guide, the same color draws attention to the controls for search, favorites and home.',
+    )}</p>
+  </div>
+  <div class="samples reveal">
+    {buco.map((item,i)=><Photo lang={lang} group="buco" src={'/work/'+item.path} alt={item.name[lang]} index={i+1}/>)}
+  </div>
+</section>
+<style>
+#identidad {
+  margin-top:clamp(72px,9vw,136px);border-top:var(--line);padding-top:clamp(48px,6.5vw,94px)
+}
+.identity-head,.identity-foot {display:flex;align-items:end;justify-content:space-between;gap:24px 4%;flex-wrap:wrap}
+.identity-head p {max-width:51ch;flex:1 1 355px}
+.identity-foot {margin-top:22px;gap:12px;align-items:center}
+.identity-foot p {font-size:1rem}
+.buco {margin-top:clamp(52px,7vw,99px)}
+.buco h3 {font-size:var(--section-title)}
+.buco h3 em {margin:0;color:#ffae85}
+.buco .tag {color:#ffbf97}
+.samples,.brand-study {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:32px}
+.samples :global(.photo){aspect-ratio:16/9;border-radius:14px}
+.samples :global(.photo:hover){transform:translateY(-4px)}
+.brand-study {--gap:clamp(6px,1vw,12px);gap:var(--gap);grid-template-columns:1.15fr 1fr}
+.applications {display:grid;gap:var(--gap)}
+.signature-detail :global(.photo),.apparel span:not(.lens){position:relative;overflow:hidden;display:block}
+.signature-detail :global(.photo){aspect-ratio:358/175;background:#f6f6f6;border-radius:17px 4px 4px 4px}
+.apparel.photo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.apparel span:not(.lens){aspect-ratio:260/193;border-radius:4px;background:#413e3c}
+.apparel span:first-child{border-bottom-left-radius:17px}
+/* Windows into the original guide pages. Each opens the complete sheet. */
+.signature-detail :global(.photo img),.apparel.photo img{
+  position:absolute;max-width:none;height:auto;border-radius:0;
+}
+.signature-detail :global(.photo img){width:153.63%;top:-76.57%;left:-26.81%}
+.apparel.photo span:first-child img{width:211.54%;top:-91.71%;left:-23.85%}
+.apparel.photo span:nth-child(2) img{width:213.18%;top:-212.95%;left:-88.38%}
+.manual{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:center;gap:4%;padding:8%;border-radius:4px 17px 17px 4px;
+  background:radial-gradient(ellipse at top right,#dd4191,transparent 78%),#84004f;
+}
+.manual :global(.photo) {aspect-ratio:1545/1999;box-shadow:0 14px 30px #31082052;border-radius:2px}
+.manual :global(.photo:first-child) {grid-column:1/-1;width:37%;margin:-6% auto -12%;z-index:1;transform:rotate(-7deg)}
+.manual :global(.photo:nth-child(2)){transform:rotate(-4deg)}
+.manual :global(.photo:last-child){transform:rotate(5deg)}
+.manual :global(.photo:is(:hover,:focus-visible)){z-index:2;transform:translateY(-5px) scale(1.06)}
+@media(max-width:780px){
+  .brand-study,.samples{grid-template-columns:minmax(0,1fr)}
+  .signature-detail :global(.photo){border-radius:16px 16px 4px 4px}
+  .apparel span:first-child {border-radius:4px}
+  .manual{border-radius:4px 4px 16px 16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:8% 6%}
+  .manual :global(.photo:first-child){width:100%;margin:0;grid-column:auto}
+  .manual :global(.photo:nth-child(2)){transform:none}
+  .identity-head {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+  .identity-head p{max-width:none}
+}
+</style>

@@ -1,0 +1,232 @@
+{
+  "cockpit": {
+    "es": [
+      [
+        "Compara documentos con IA en Cockpit",
+        "Tu asistente te señala qué cambió entre dos archivos."
+      ],
+      [
+        "Adjunta los dos archivos al chat",
+        "Conecta tu cuenta de IA y arrastra ambos menús al chat."
+      ],
+      [
+        "Pregunta qué precios cambiaron",
+        "Pide a Pit los precios anteriores y los nuevos."
+      ],
+      [
+        "Revisa el cambio en ambos menús",
+        "Pit señala que el café helado subió de $4 a $5."
+      ],
+      [
+        "Elige el archivo con el precio aprobado",
+        "El menú nuevo muestra el precio correcto de $5."
+      ]
+    ],
+    "en": [
+      [
+        "Compare documents with AI in Cockpit",
+        "Your assistant highlights what changed between two files."
+      ],
+      [
+        "Attach both files to the chat",
+        "Connect your AI account and drag both menus into the chat."
+      ],
+      [
+        "Ask which prices have changed",
+        "Ask Pit for the old and new prices."
+      ],
+      [
+        "Check the price on both menus",
+        "Pit flags a change. Iced coffee went from $4 to $5."
+      ],
+      [
+        "Choose the file with the approved price",
+        "The new menu shows the correct price of $5."
+      ]
+    ]
+  },
+  "cluster": {
+    "es": [
+      [
+        "Asigna tareas y fija fechas de entrega con Cluster",
+        "El tablero muestra quién se encarga y qué sigue pendiente."
+      ],
+      [
+        "Crea una tarea para corregir el anuncio",
+        "Pulsa «Nueva tarea» y escribe el nuevo horario."
+      ],
+      [
+        "Elige quién lo hará y para cuándo",
+        "Selecciona a Nora y el viernes. Pulsa «Crear tarea»."
+      ],
+      [
+        "Revisa la tarea en el tablero",
+        "Nora abre su tarea y corrige la hora del anuncio."
+      ],
+      [
+        "Muestra al equipo qué tareas terminaste",
+        "Nora marca la tarea como hecha. Todos ven la actualización."
+      ]
+    ],
+    "en": [
+      [
+        "Assign tasks and set deadlines in Cluster",
+        "See who’s responsible and what’s still open on the board."
+      ],
+      [
+        "Turn a client request into a task",
+        "Select “New task” and enter the new opening time."
+      ],
+      [
+        "Assign the task and set a due date",
+        "Choose Nora and Friday. Select “Create task.”"
+      ],
+      [
+        "Review the task on the board",
+        "Nora opens her task and fixes the time in the ad."
+      ],
+      [
+        "Show your team what’s done",
+        "Nora marks the task done. Everyone can see the update."
+      ]
+    ]
+  },
+  "kepler": {
+    "es": [
+      [
+        "Kepler te muestra qué compraste y qué falta por recibir",
+        "Cada entrega actualiza tu inventario."
+      ],
+      [
+        "Consulta lo que ya recibiste",
+        "En «Compras», abre el pedido. Ya llegaron 3 de 8 litros."
+      ],
+      [
+        "Anota solo lo que llegó hoy",
+        "Pulsa «Recibir». Cambia los 5 litros pendientes por los 2 recibidos."
+      ],
+      [
+        "Confirma el lote y el almacén",
+        "Anota el lote del envase y pulsa «Recibir»."
+      ],
+      [
+        "Consulta cuántos litros faltan por recibir",
+        "Ya recibiste 5 de 8. El pedido sigue abierto por 3 litros."
+      ]
+    ],
+    "en": [
+      [
+        "Kepler shows what you ordered and what hasn’t arrived yet",
+        "Record deliveries to update inventory."
+      ],
+      [
+        "Check how much you’ve received",
+        "Open the order in Purchases. The café received 3 of 8 liters."
+      ],
+      [
+        "Enter only what arrived today",
+        "Kepler suggests 5 liters. Change it to the 2 you received."
+      ],
+      [
+        "Confirm where you’ll store the delivery",
+        "Enter the lot code and confirm the delivery."
+      ],
+      [
+        "The order stays open for the last 3 liters",
+        "Your team can see that 5 of 8 liters arrived."
+      ]
+    ]
+  },
+  "tess": {
+    "es": [
+      [
+        "Tess coordina los pedidos entre el bar y la cocina",
+        "Ves qué puedes servir en cada mesa."
+      ],
+      [
+        "Identifica el pedido de cada mesa",
+        "En «Cocina», busca el pedido 42 de la mesa 7."
+      ],
+      [
+        "Consulta qué prepara cada equipo",
+        "«Bar» muestra la bebida. «Todas» incluye también los platos."
+      ],
+      [
+        "Marca solo la bebida como lista",
+        "El bar pulsa «Marcar lista» en su comanda."
+      ],
+      [
+        "Comprueba qué puedes llevar a la mesa",
+        "La limonada está lista. Los platos siguen en cocina."
+      ]
+    ],
+    "en": [
+      [
+        "Tess coordinates orders between the bar and kitchen",
+        "See what’s ready to serve at each table."
+      ],
+      [
+        "Match the order to the table",
+        "Open Kitchen and find order 42 for table 7."
+      ],
+      [
+        "See what each team is preparing",
+        "Select the bar for drinks or all stations for the full order."
+      ],
+      [
+        "Mark just the drink as ready",
+        "The bartender marks the drink ticket ready."
+      ],
+      [
+        "Check what you can take to the table",
+        "Serve the lemonade while both meals cook."
+      ]
+    ]
+  },
+  "obliterate": {
+    "es": [
+      [
+        "Obliterate te muestra qué archivos llenan tu disco",
+        "Un mapa te permite comparar tamaños sin borrar nada."
+      ],
+      [
+        "Elige la carpeta que quieres analizar",
+        "Pulsa «Elegir carpeta» y abre tu última sesión de fotos."
+      ],
+      [
+        "Compara el espacio que ocupa cada archivo",
+        "Elige «En disco» y busca el bloque más grande."
+      ],
+      [
+        "Revisa los detalles del archivo",
+        "Abre «Detalles». El video ocupa el doble que las fotos."
+      ],
+      [
+        "Guarda la ubicación del archivo",
+        "Pulsa «Copiar ruta» y pégala en una nota."
+      ]
+    ],
+    "en": [
+      [
+        "Obliterate shows which files take up the most disk space",
+        "Compare sizes on a map without deleting anything."
+      ],
+      [
+        "Choose a folder to scan",
+        "Click “Choose folder” and select your last photo shoot."
+      ],
+      [
+        "Compare the space each file takes up",
+        "Select “On disk” and find the largest block."
+      ],
+      [
+        "Check the file name and size",
+        "Open “Details.” The video uses twice the space of the photos."
+      ],
+      [
+        "Save the location for later",
+        "Click “Copy path” and paste it into a note."
+      ]
+    ]
+  }
+}

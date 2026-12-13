@@ -1,0 +1,33 @@
+{
+  "name": "emelie-rowland-portfolio",
+  "private": true,
+  "version": "1.6.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/verify.mjs",
+    "preview": "astro preview",
+    "preview:ai": "wrangler dev --ip 127.0.0.1 --port 4326",
+    "check": "astro check",
+    "verify": "node scripts/verify.mjs",
+    "pdf": "node scripts/pdf.mjs",
+    "previews": "node scripts/previews.mjs",
+    "test": "node scripts/test.mjs && node scripts/emi-test.mjs",
+    "test:ai": "node scripts/emi-test.mjs --live"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "@fontsource-variable/fraunces": "^5.2.5",
+    "@fontsource-variable/manrope": "^5.2.5",
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.5",
+    "@axe-core/playwright": "^4.10.2",
+    "parse5": "^7.3.0",
+    "playwright": "^1.55.0",
+    "typescript": "^5.9.2",
+    "wrangler": "4.173.1"
+  }
+}

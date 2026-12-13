@@ -1,0 +1,41 @@
+---
+/* SVG artwork in two planes so that stems can cross the edge of the portrait. */
+import { translate, type Lang } from '../data/profile'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = translate(lang)
+import NightSky from './NightSky.astro'
+import BotanicalFrame from './BotanicalFrame.astro'
+---
+<div class="garden">
+  <NightSky/>
+  <a class="headshot photo" href="/art/emelie.webp" data-group="portrait" aria-label={t('Ampliar retrato de Emelie','Enlarge Emelie’s portrait')}>
+    <img src="/art/emelie.webp" alt={t('Emelie Rowland en primer plano','Close-up of Emelie Rowland')} width="1263" height="1245" fetchpriority="high"/>
+  </a>
+  <BotanicalFrame/>
+  <button type="button" class="kitten" aria-label={t('Acariciar al gato','Pet the cat')}>
+    <svg viewBox="0 0 158 133" aria-hidden="true">
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <g class="cat-face">
+          <path fill="#19162b" stroke="#ba9bdc" stroke-width="2.4" d="M19 64Q13 25 20 9Q28 8 58 35Q78 29 98 35Q124 10 135 11Q142 21 135 67C152 130 12 130 19 64Z"/>
+          <path fill="#e190af" d="M26 50L25 22L44 38ZM111 38L130 24L129 51Z"/>
+          <path d="M65 36L72 49L75 34L80 50L86 35L88 47L97 36" fill="#473864"/>
+          <g fill="#ffe198">
+            <ellipse cx="53" cy="68" rx="13" ry="14"/><ellipse cx="102" cy="68" rx="13" ry="14"/>
+            <g class="pupils" fill="#141224">
+              <ellipse cx="54" cy="67" rx="7" ry="10.5"/><ellipse cx="103" cy="67" rx="7" ry="10.5"/>
+              <circle cx="56" cy="63" r="2.5" fill="white"/><circle cx="105" cy="63" r="2.5" fill="white"/>
+            </g>
+          </g>
+          <path d="M77 82Q71 91 66 86M77 82Q83 91 88 86M30 78L3 74M30 85L5 91M124 78L154 74M124 85L151 92" stroke="#f8d4de" fill="none" stroke-width="2.2"/>
+          <path d="M71 78Q77 75 83 78L77 84Z" fill="#ffacc2"/>
+        </g>
+        <g fill="#211a32" stroke="#b89ed4" stroke-width="2.4">
+          <path d="M25 115Q24 95 44 96Q62 96 60 115Q43 121 25 115ZM94 115Q94 95 111 96Q129 96 129 115Q112 121 94 115Z"/>
+          <path d="M37 109L36 116M47 109L47 116M106 109L106 116M116 109L116 116"/>
+        </g>
+      </g>
+    </svg>
+    <small role="status"></small>
+  </button>
+</div>
