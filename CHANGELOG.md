@@ -1,5 +1,13 @@
 # What's New
 
+## 1.6.1 · 2026-12-13
+
+* El README de GitHub presenta los proyectos de ASET Partners, Buco y Cockpit junto al retrato de Emelie.
+* La guía técnica se puede desplegar debajo de los proyectos.
+* Se añadió un botón para donar por PayPal en GitHub.
+
+[Ver el portafolio](https://emelie-portfolio.emelie-fve03.workers.dev/) · [Perfil de Emelie](https://github.com/emmziez)
+
 ## 1.6.0 · 2026-12-13
 
 * El perfil, los currículums y las respuestas de Emi en español e inglés se centran en el trabajo de diseño y desarrollo.

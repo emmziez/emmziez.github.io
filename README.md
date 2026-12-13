@@ -1,12 +1,29 @@
-# Emelie Rowland
+<a href="https://emelie-portfolio.emelie-fve03.workers.dev/"><img src="./public/art/share.jpg" width="100%" alt="Emelie Rowland, diseñadora gráfica e ilustradora. Abrir mi portafolio."></a>
 
-[Portafolio en español](https://emelie-portfolio.emelie-fve03.workers.dev/) · [Portfolio in English](https://emelie-portfolio.emelie-fve03.workers.dev/en/)
+<p align="center">
+  <a href="https://emelie-portfolio.emelie-fve03.workers.dev/"><strong>Ver portafolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://emelie-portfolio.emelie-fve03.workers.dev/en/">English</a> &nbsp; · &nbsp;
+  <a href="https://emelie-portfolio.emelie-fve03.workers.dev/cv/">CV</a> &nbsp; · &nbsp;
+  <a href="https://github.com/emmziez">Mi perfil</a> &nbsp; · &nbsp;
+  <a href="mailto:emelie.fve03@gmail.com">Contacto</a>
+</p>
 
-Portafolio bilingüe de diseño gráfico, ilustración y producto. La portada combina un retrato ampliable con un jardín nocturno dibujado en SVG. Incluye una paleta interactiva, un gato que sigue el cursor y un colibrí. Proyectos reúne campañas de Signal Interactive, email marketing, dos reels y cinco casos de Cockpit Suite. El archivo visual agrupa 73 piezas en 25 series por cliente o proyecto.
+## Del boceto a la pantalla
 
-![Portafolio de Emelie Rowland](public/art/share.jpg)
+En la portada de mi portafolio hay un gato escondido entre las flores. Dibujé el jardín en dos capas de SVG para que los pétalos pudieran pasar por delante de mi retrato. Si mueves el cursor, el gato te sigue con la mirada. También puedes tocarlo.
 
-## Vista previa local
+### Tres proyectos para empezar
+
+* **[ASET Partners](https://emelie-portfolio.emelie-fve03.workers.dev/#identidad)**. En la A del logotipo combiné la silueta de una montaña con las curvas de la marca matriz. La guía muestra el símbolo en una gorra y la marca completa en un polo.
+* **[Buco](https://emelie-portfolio.emelie-fve03.workers.dev/#buco)**. Dibujé los antojos que dan pie a una búsqueda. El naranja de la marca también señala dónde tocar para guardar un restaurante.
+* **[Cockpit](https://emelie-portfolio.emelie-fve03.workers.dev/proyectos/cockpit/)**. Diseñé la forma de distinguir una instrucción para un solo chat de otra que se aplica a todo un proyecto.
+
+[Explorar el archivo visual](https://emelie-portfolio.emelie-fve03.workers.dev/archivo/) · [Ver los cinco casos de la suite](https://emelie-portfolio.emelie-fve03.workers.dev/#apps)
+
+<details>
+<summary><strong>Cómo está hecho el sitio</strong> · Astro, TypeScript, SVG y Cloudflare Workers AI</summary>
+
+### Vista previa local
 
 Con Node.js 22 y npm, abre la carpeta del proyecto y ejecuta estos comandos.
 
@@ -17,7 +34,7 @@ npm run dev
 
 La portada en español está en [localhost:4321](http://localhost:4321/) y la inglesa en [/en/](http://localhost:4321/en/). El sitio usa rutas desde la raíz. Ábrelo con un servidor local.
 
-## Emi, asistente del portafolio
+### Emi, asistente del portafolio
 
 El avatar de Emi abre el chat en todas las páginas. El sitio en Cloudflare usa Workers AI. La vista estática utiliza respuestas locales. Para probar respuestas generadas, inicia una sesión local de Wrangler con tu propia cuenta de Cloudflare. Evita guardar claves en el repositorio.
 
@@ -32,7 +49,7 @@ La página consulta `GET /api/emi.json` al abrir el chat. El Worker responde con
 
 El archivo estático `public/api/emi.json` activa el modo local en la vista de Astro. En producción, Cloudflare enruta `/api/*` al Worker antes de servir archivos estáticos. Las preguntas sobre la vida privada se descartan antes de llamar al modelo. El navegador comprueba el mismo filtro antes de enviar las preguntas.
 
-## Editar
+### Editar
 
 | Cambiar | Archivo |
 | --- | --- |
@@ -54,7 +71,7 @@ El archivo estático `public/api/emi.json` activa el modo local en la vista de A
 
 Tras modificar el CV, mantén abierto el servidor local y ejecuta `npm run pdf` en otra sesión. Se necesita Google Chrome. El script genera el CV breve de una página A4 y la versión con dos páginas de proyectos. Comprueba el número de páginas en español e inglés. Los archivos de descarga están en `public/cv/`.
 
-## Verificar
+### Verificar
 
 ```sh
 npm run check
@@ -64,7 +81,7 @@ npm run preview -- --host 127.0.0.1 --port 4325
 
 En otra sesión ejecuta `npm test`. El proyecto usa Astro 5, TypeScript y CSS. El build comprueba rutas locales, fragmentos, recursos, enlaces de idiomas, sitemap y PDF. Las pruebas de navegador con Playwright y axe recorren ambas versiones, prueban siete tamaños, los videos, las imágenes, el teclado y los controles. La prueba de copia simula el portapapeles.
 
-## Privacidad y publicación
+### Privacidad y publicación
 
 Este repositorio reúne el código y las piezas publicadas en el portafolio. El sitio en Cloudflare usa el Worker y los archivos de `dist/`. Las referencias internas de clientes y los originales sin publicar se conservan por separado.
 
@@ -76,10 +93,18 @@ npx wrangler deploy
 BASE_URL=https://emelie-portfolio.emelie-fve03.workers.dev npm run test:ai
 ```
 
-## Material visual
+### Material visual
 
 Los ejemplos de las apps usan datos de demostración. [Cockpit](https://github.com/emmziez/agent-orchestrator) es un fork del proyecto original de M4QSZ. Los casos explican el trabajo de Emelie dentro de un esfuerzo compartido. Los accesos usan las formas de las cuatro marcas disponibles. El acceso a Obliterate muestra un pictograma de almacenamiento.
 
 El retrato se preparó con ImageGen a partir de la foto compartida por Emelie. El [fondo editable](design/jardin-nocturno.svg) y el [retrato en WebP](public/art/emelie.webp) están separados. La copia para la web es un WebP transparente. La composición se ajusta en `src/styles/studio.css`. Consulta [las instrucciones de exportación](design/arte.md) para actualizar las vistas previas.
 
 Los nombres y las piezas pertenecen a sus respectivos titulares. Las licencias de Caveat, Manrope, DM Sans y Fraunces están en `public/licenses/`.
+
+</details>
+
+<p align="center">Si este proyecto te ayudó a crear el tuyo, puedes apoyar mi trabajo.</p>
+
+<p align="center">
+  <a href="https://www.paypal.com/donate/?business=emelie.fve03%40gmail.com&amp;currency_code=USD"><img src="./design/paypal.svg" width="228" alt="Donar con PayPal"></a>
+</p>
